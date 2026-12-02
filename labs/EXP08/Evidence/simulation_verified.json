@@ -1,0 +1,45 @@
+{
+  "simulator": "Proteus 8.17 SP5",
+  "firmware_matches_current_build": true,
+  "observations": [
+    {
+      "project": "01_Hex_Display.pdsprj",
+      "evidence": "hex_start.png",
+      "simulation_seconds_approx": 0.2,
+      "display": "0"
+    },
+    {
+      "project": "01_Hex_Display.pdsprj",
+      "evidence": "hex_later.png",
+      "simulation_seconds_approx": 36.7,
+      "display": "4"
+    },
+    {
+      "project": "02_Countdown.pdsprj",
+      "evidence": "countdown_start.png",
+      "simulation_seconds_approx": 0.25,
+      "display": "9"
+    },
+    {
+      "project": "02_Countdown.pdsprj",
+      "evidence": "countdown_middle.png",
+      "simulation_seconds_approx": 6.85,
+      "display": "3"
+    },
+    {
+      "project": "02_Countdown.pdsprj",
+      "evidence": "countdown_zero.png",
+      "simulation_seconds_approx": 67.4,
+      "display": "0"
+    },
+    {
+      "project": "02_Countdown.pdsprj",
+      "evidence": "countdown_hold.png",
+      "simulation_seconds_approx": 84.75,
+      "display": "0"
+    }
+  ],
+  "exact_transition_time_measured": false,
+  "physical_hardware_tested": false,
+  "summary": "最终循环工程显示状态与1秒递增设定相符；倒计时观察到9、3与0，继续运行保持0。精确转换时刻未测量，实物未连接。"
+}

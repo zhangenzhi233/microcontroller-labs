@@ -1,0 +1,31 @@
+﻿实验十一 数字温度采集与显示应用实验
+课程范围：依据攻略第34章，每 500 ms 发起一次采集。LCD1602 显示当前温度和两条阈值，USART1 同步打印状态。课后题实现高温报警、低温报警及 D2 加热指示。
+
+入口
+  Word 报告：report.docx
+  仿真：Proteus/EXP11.pdsprj；配套 HEX：Proteus/temp1.hex
+  Keil 工程：Keil5/Exp11.uvprojx；应用源码：Keil5/User
+  实物接线：实物接线图.png
+  普中精灵板实测见 PRECHIN_C8/实物演示说明.txt 和 PRECHIN_C8/Logs/实物烧录记录.json。
+  高温电机扩展使用 PRECHIN_C8_MOTOR/HEX/PRECHIN_C8_TEMP_MOTOR.hex。J10 接线与演示步骤见 PRECHIN_C8_MOTOR/实物演示说明.txt。
+  记录：Evidence/schematic.png、proteus_*.png、firmware_tests.json
+  编译日志：Keil5/Logs；原始固件：HEX；交付文件摘要：manifest.json
+
+运行与课后题
+1. 运行后 U2 默认 27 ℃，LCD 第一行 T:27.0000C；第二行 L>18 H:28。串口 9600 8N1 显示 OK。点 U2 的按钮调温；29 ℃ 为 HIGH，17 ℃ 为 LOW，18 ℃ 与 28 ℃ 边界均为正常。刚开始的 WAIT 表示首次转换尚未完成。
+2. 三个有效按钮按图从上到下：PB0 选择 L/H，PB1 减一，PB10 加一；另一端接地。点击红色控制点切换按下和释放，重复按同一键前先释放。等号处不报警，上下限不可交叉。第四个按钮不参与温控。若浮动示波器遮住按钮，可以关闭示波器窗口；仿真仍继续。
+3. DQ 接 PB5，用 4.7 kΩ 上拉至 3.3 V，VDD/GND 外部供电。本工程为单探头方式；不使用寄生供电。LCD 四位写：PB8=RS、PB9=E、PB12～PB15=D4～D7；RW 接地。3.3 V 兼容 LCD 的 VO 接电位器滑端，VSS/VDD 共地/供电；仿真模型以 VO 接地设定对比度。
+4. D2=PA6 低有效，仅低温时表示“加热开启”；PA8 高有效，高温、低温或探头故障报警。仿真以 PA8 示波器观察，实物用 1 kΩ + NPN 驱动有源蜂鸣器，基极 10 kΩ 下拉；不要用 GPIO 直接带加热器。本电路只演示加热指示。
+5. 采集每 500 ms 开始一次；单次 11 位转换等待至少 380 ms，读九字节并验 CRC-8，分辨率 0.125 ℃。上电 85 ℃ 不当作测量；完成新转换后真正的 85 ℃ 是有效值。故障状态禁止加热。实际截图包括正常、高温、低温、两行 LCD，以及上限调节。
+6. 代码入口：ds18b20.c 单总线时序；temp.c 校验、换算和限值；lcd.c 液晶驱动；main.c 调度和报警。
+
+工具与复核
+  使用 Keil µVision5（MDK-ARM，Arm Compiler 6；本机 6.24）及 Keil.STM32F1xx_DFP 2.4.1。工程内含 CMSIS 和所需 STM32 标准外设库，许可证见 Keil5/Licenses。不要选 C51 版 µVision。
+  可选目标：BOARD_C8_TEMP, SIM_R6_TEMP。BOARD_C8=STM32F103C8T6（64 KB Flash/20 KB RAM），SIM_R6=STM32F103R6（32 KB Flash/10 KB RAM），均用 8 MHz HSI。本机已分别完整重编译，日志均为 0 错误、0 警告。
+  在 Keil 下拉选择目标后，使用“Rebuild all target files”（完整重编译）。手动 F7 后要把 Keil5/Objects/SIM_R6_TEMP/SIM_R6_TEMP.hex 复制覆盖 Proteus/temp1.hex，方可运行新版本。也可在实验目录的 PowerShell 中运行 .\Tools\rebuild.ps1；该脚本重编全部目标并同步 HEX 和仿真副本。Keil 安装位置不同可传 -Keil 'D:/Keil/UV4/UV4.exe'。
+  验证预编译文件：Python 3 安装 unicorn==2.1.4、pyelftools==0.33 后，在本实验目录运行 python Tools/verify.py。脚本比较 Intel HEX 与包含调试符号的 AXF、检查中断向量、执行应用机器码并更新 Evidence/firmware_tests.json。它提供输入和寄存器模型，不是完整芯片或实物测量。
+  Proteus 使用含相应 STM32F103R6 / C8 模型的 8 Professional 版本；.pdsprj 与同目录 HEX 一起保留，可在新的解压目录运行。若固件未自动找到，在 U1 的 Program File 重选本目录的 temp1.hex。
+  C8 实物烧录选择 HEX 下 BOARD_C8 前缀固件；用核心板原理图和课程下载教程核对电源、启动方式和下载接口。本段对应外接 LCD 版本。普中精灵板的烧录和实测记录见上方入口。
+
+资料：课程原模板“数字温度采集与显示”栏目；《普中STM32F1xx开发攻略》第34章（课后作业见正文第448页）；Analog Devices《DS18B20：Programmable Resolution 1-Wire Digital Thermometer》。
+Analog Devices DS18B20：https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf

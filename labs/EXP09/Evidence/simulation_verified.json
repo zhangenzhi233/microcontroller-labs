@@ -1,0 +1,158 @@
+{
+  "date": "2026-11-22",
+  "environment": "Proteus 8 Professional, STM32F103R6, actual supplied HEX files",
+  "summary": "课堂工程在 Proteus 8.17 中运行。上电全灭；K1 亮 D1，松开保持；K2 亮 D1、D2；K3 亮全部三盏；K4 全灭。",
+  "checks": [
+    {
+      "mode": "EXTI",
+      "date": "2026-11-22",
+      "result": "pass",
+      "firmware_sha256": "ca1c6584e960c71909f5149232f05a69e6f152343f6675f48eb49ab4b9bd787b",
+      "observed": [
+        "start: off",
+        "K1: D1",
+        "K1 release: D1 held",
+        "K2: D1+D2",
+        "K3: D1+D2+D3",
+        "K4: off"
+      ]
+    },
+    {
+      "mode": "BUZZER",
+      "result": "pass",
+      "observed": [
+        "initial muted",
+        "K4 enables PWM and D2",
+        "K1 increases repetition rate",
+        "K2 decreases repetition rate",
+        "K3 changes pulse width",
+        "K4 after release mutes PWM and D2 off"
+      ],
+      "date": "2026-11-02"
+    },
+    {
+      "mode": "TIM2 500ms",
+      "result": "pass",
+      "observed": "D2 off and on; D1 heartbeat",
+      "date": "2026-11-02"
+    },
+    {
+      "mode": "TIM2 1s",
+      "result": "pass",
+      "observed": "D2 off/on/off; D1 heartbeat",
+      "date": "2026-11-02"
+    },
+    {
+      "mode": "TIM3 250ms",
+      "result": "pass",
+      "observed": "D2 off and on; D1 heartbeat",
+      "date": "2026-11-02"
+    }
+  ],
+  "limitations": [
+    "No board connected or hardware flashing",
+    "No acoustic or loudness measurements",
+    "R6 TIM2 simulation does not validate C8 TIM4 hardware",
+    "Screenshots are qualitative observations, not calibrated timing measurements"
+  ],
+  "model_fix": "各项目的 D1、D2、D3 及各自限流电阻使用模拟元件模型。",
+  "image_processing": "Original JPG screenshots retained. Report composites only crop, resize and label those images; LED states and waveform pixels are not synthesized.",
+  "screenshots": [
+    {
+      "file": "pwm_10_percent.jpg",
+      "sha256": "5ff45eaf37110cd3aa64dec89166897675d0428933171dc9bfb64a0109b9be2b"
+    },
+    {
+      "file": "pwm_50_percent.jpg",
+      "sha256": "eb18a6026910c3498b067b2c1f0127b639f301179050ac8c698df3bba4e2b2fb"
+    },
+    {
+      "file": "pwm_enabled.jpg",
+      "sha256": "27af235bfff46c84c8ad9b5c0186ce5f98aeade60b55fdf5e40d0614b6e2628a"
+    },
+    {
+      "file": "pwm_frequency_down.jpg",
+      "sha256": "1d1089e401108f7ac0916bd2ad0e64ece18dac56208a57908b36c59f9ced518c"
+    },
+    {
+      "file": "pwm_frequency_up.jpg",
+      "sha256": "1c2377d239db2b36eb1d16ed31f59387eb9240b7c7ac950f5e5b75fb0be960ac"
+    },
+    {
+      "file": "pwm_initial.jpg",
+      "sha256": "eac6eca21aba6f0ca244230036118c1db42a6da9631c02d4e8d61efa5a595127"
+    },
+    {
+      "file": "pwm_muted.jpg",
+      "sha256": "dee7bd9a961383568e4112ab426a75b85677169804dfd24df2f44bc41b3a25a8"
+    },
+    {
+      "file": "schematic_original.jpg",
+      "sha256": "1ffb0a7aa63591b130ecd6ccb1f0640a96a9f2de150fe8d99fe832ae01f76aa7"
+    },
+    {
+      "file": "tim1s_frame0.jpg",
+      "sha256": "e30a13ff98dbbd465d658dcb51d1a440341b0a7faedda3772be589a5f0f1deff"
+    },
+    {
+      "file": "tim1s_frame1.jpg",
+      "sha256": "f73dc695e0b34a4439f0ce2981858b1f13a2628c3b0369e500f7ed4711859229"
+    },
+    {
+      "file": "tim1s_frame2.jpg",
+      "sha256": "67c2fcfc42ddbbddcd79167816fa31f2c67511ce41dcead36f3a0c0a8adb5581"
+    },
+    {
+      "file": "tim250_frame0.jpg",
+      "sha256": "265a2401fd791e564990df8b5310a981fda02f2b871d7c0f74e6a2774caa61ad"
+    },
+    {
+      "file": "tim250_frame1.jpg",
+      "sha256": "ae9e068c9efcdeb652361b2ca94d18708919f910550f69cf7f01a880be26c536"
+    },
+    {
+      "file": "tim250_frame2.jpg",
+      "sha256": "e20614cd349cdcddb56bbfbba65a49714f5b29b73fc730a0e0290a52cbf780cc"
+    },
+    {
+      "file": "tim500_frame0.jpg",
+      "sha256": "e335b9e4df8cbd1e2b3e7d9b87a6e22679ec15bb84660d2a13e2d3e30665b5eb"
+    },
+    {
+      "file": "tim500_frame1.jpg",
+      "sha256": "e34c4a8c53004eddecc3b65b6bec27b75b3ab16facf16684a9b713689eabcabb"
+    },
+    {
+      "file": "tim500_frame2.jpg",
+      "sha256": "dcfef3d9acb73aad73aa897919efa018e1239432247a68ba5ce97afb67e54615"
+    },
+    {
+      "file": "tim500_on.jpg",
+      "sha256": "9d7e0d57a825b82c2324d190cdf9730643c571d38144ae6066a542cbb71f3384"
+    },
+    {
+      "file": "led_count_k1.jpg",
+      "sha256": "f86875427c89531c1d0ca2b6d7a7e56c8664537373a0d5da53a71b3fcf642739"
+    },
+    {
+      "file": "led_count_k1_released.jpg",
+      "sha256": "8759e926b5ba05c0cb62f2685a65c67caf83c4a523ccd87cb22accbe66e097c2"
+    },
+    {
+      "file": "led_count_k2.jpg",
+      "sha256": "c74c4ad230f6c0f3e315cc31b95b33b9e6688bb3f0b53241df1143bf40de03c1"
+    },
+    {
+      "file": "led_count_k3.jpg",
+      "sha256": "2d131031268c1346e4d4547c8aaac43aee29ea2fae97a6b9678dc70f65205aca"
+    },
+    {
+      "file": "led_count_k4.jpg",
+      "sha256": "e393216e6a15014e3fb7d855dc753299dc001110dac69570129c7c323c1c9264"
+    },
+    {
+      "file": "led_count_start.jpg",
+      "sha256": "5c37a67915f0c0ccff1182456fd3dcac7201e6f76587f1329a0410fa3e767577"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-11-30T15:17:17.078+08:00",
+  "source": "使用者观察实物并在本次对话中确认；电气状态取自串口记录。",
+  "display": {
+    "header": "② OLED1",
+    "supplied_with_kit": true,
+    "address_7bit": "0x3C",
+    "visible_lines": [
+      "UART10 OK",
+      "Hello 123"
+    ],
+    "user_confirmed": true,
+    "exchange": "OLED实物发送.json"
+  },
+  "motor": {
+    "header": "⑲ J10",
+    "leads": [
+      "5V",
+      "O1"
+    ],
+    "driver": "ULN2003",
+    "gpio": "PB8",
+    "initial": "用户确认接好后上电静止",
+    "pulse": {
+      "file": "电机点动_150548.json",
+      "gpio_status": [
+        "OLED=0x3C MOTOR=OFF",
+        "OLED=0x3C MOTOR=ON",
+        "OLED=0x3C MOTOR=OFF"
+      ],
+      "observation": "转轴完全没动"
+    },
+    "continuous": {
+      "file": "电机持续_ON_150913.json",
+      "gpio_status": [
+        "OLED=0x3C MOTOR=ON",
+        "OLED=0x3C MOTOR=ON"
+      ],
+      "observation": "持续转起来了"
+    },
+    "shutdown": {
+      "command_requested": "MOTOR OFF",
+      "serial_confirmation": false,
+      "windows_result": "停机请求没有取得回执，随后打开 COM9 返回 Windows 错误 5（拒绝访问）。",
+      "user_observation": "已拔 USB，转轴已停",
+      "final_power": "开发板 USB 已断开"
+    }
+  },
+  "uart3": {
+    "baud": 115200,
+    "scope": "原生 Proteus 仿真与编译固件检查，本次未换接实物串口三。"
+  }
+}

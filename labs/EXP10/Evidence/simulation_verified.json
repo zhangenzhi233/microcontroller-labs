@@ -1,0 +1,26 @@
+{
+  "experiment": 10,
+  "method": "Proteus 8 Professional 原生可运行工程；截图为现场界面，非实物测量。",
+  "projects": [
+    {
+      "project": "EXP10.pdsprj",
+      "firmware": "uart0.hex",
+      "target": "SIM_R6_USART1",
+      "firmware_sha256": "2812438dda1d8f27b331a6fcb33b46b7dbe7bedeb52a1f0863ad78209ef768ee"
+    },
+    {
+      "project": "USART3_C8.pdsprj",
+      "firmware": "uart3.hex",
+      "target": "BOARD_C8_USART3",
+      "firmware_sha256": "8342b7b6fe7d81897b52c0bbec8f61f2e5ab99b96e1f292f85778b973e2a071c"
+    }
+  ],
+  "observations": [
+    "Proteus R6 / USART1 / 9600 8N1：输入 test123，显示 test123。",
+    "Proteus C8 / USART3 / 115200 8N1：在独立电路输入 uart3 和 115200，两行均原样返回；该电路直接加载实物版程序。"
+  ],
+  "original_screenshots": [
+    "proteus_echo.png",
+    "proteus_usart3.png"
+  ]
+}

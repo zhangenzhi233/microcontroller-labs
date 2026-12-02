@@ -1,0 +1,89 @@
+{
+  "method": "Actual compiled ARM instructions with modeled MMIO/timestamps, plus HEX and ELF comparison. Not physical hardware.",
+  "targets": [
+    {
+      "target": "PRECHIN_C8_USART1_IO",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "5216614bc290f898d0020f4d1a70f5266732b4d0d954001766b28f76399757dd",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15,
+        "USART1_IRQHandler": 53,
+        "USART3_IRQHandler": 55
+      },
+      "checks": {
+        "baud_BRR": 833,
+        "echo": "test123 + 00..FF: 263/263 equal",
+        "backpressure": "127 sent in order; 3 excess dropped and counted",
+        "line_error": "ORE counted; bad byte not echoed",
+        "secondary_uart": "BRR=69; exact bytes; motor isolated from USART3",
+        "screen": "CRLF, printable ASCII, exact 16-column wrap and 4-line scroll",
+        "motor": "PB8 low on reset, strict line parsing, on/off, 1500 ms pulse across tick wrap"
+      }
+    },
+    {
+      "target": "PRECHIN_C8_USART1",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "d84e209339832ee9ccf31cd9846b0fe7db2b09389a4c6a89da74e90dc985e1d2",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15,
+        "USART1_IRQHandler": 53
+      },
+      "checks": {
+        "baud_BRR": 833,
+        "echo": "test123 + 00..FF: 263/263 equal",
+        "backpressure": "127 sent in order; 3 excess dropped and counted",
+        "line_error": "ORE counted; bad byte not echoed"
+      }
+    },
+    {
+      "target": "BOARD_C8_USART1",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "69c06b9665af5d021e646415168fd084442151c5fd5139eb5921b1c0575b3e0a",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15,
+        "USART1_IRQHandler": 53
+      },
+      "checks": {
+        "baud_BRR": 833,
+        "echo": "test123 + 00..FF: 263/263 equal",
+        "backpressure": "127 sent in order; 3 excess dropped and counted",
+        "line_error": "ORE counted; bad byte not echoed"
+      }
+    },
+    {
+      "target": "BOARD_C8_USART3",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "8342b7b6fe7d81897b52c0bbec8f61f2e5ab99b96e1f292f85778b973e2a071c",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15,
+        "USART3_IRQHandler": 55
+      },
+      "checks": {
+        "baud_BRR": 69,
+        "echo": "test123 + 00..FF: 263/263 equal",
+        "backpressure": "127 sent in order; 3 excess dropped and counted",
+        "line_error": "ORE counted; bad byte not echoed"
+      }
+    },
+    {
+      "target": "SIM_R6_USART1",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "2812438dda1d8f27b331a6fcb33b46b7dbe7bedeb52a1f0863ad78209ef768ee",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15,
+        "USART1_IRQHandler": 53
+      },
+      "checks": {
+        "baud_BRR": 833,
+        "echo": "test123 + 00..FF: 263/263 equal",
+        "backpressure": "127 sent in order; 3 excess dropped and counted",
+        "line_error": "ORE counted; bad byte not echoed"
+      }
+    }
+  ]
+}

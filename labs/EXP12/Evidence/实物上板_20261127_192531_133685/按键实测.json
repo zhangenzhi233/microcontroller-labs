@@ -1,0 +1,58 @@
+{
+  "port": "COM9",
+  "baud": 9600,
+  "format": "8N1",
+  "started_at": "2026-11-27T19:26:05.639+08:00",
+  "banners": [
+    "2026-11-27T19:26:05.639+08:00",
+    "2026-11-27T19:34:30.464+08:00"
+  ],
+  "key_frames": 35,
+  "repeat_frames": 100,
+  "all_complements_valid": true,
+  "all_reported_output_transitions_match": true,
+  "longest_power_press": {
+    "address": "00",
+    "command": "45",
+    "first": "2026-11-27T19:33:56.330+08:00",
+    "last": "2026-11-27T19:33:58.760+08:00",
+    "out": "01",
+    "repeats": 23,
+    "span_s": 2.43
+  },
+  "representative_keys": [
+    {
+      "at": "2026-11-27T19:26:50.198+08:00",
+      "command": "45",
+      "frame": "00 FF 45 BA",
+      "before": "00",
+      "after": "01"
+    },
+    {
+      "at": "2026-11-27T19:26:56.038+08:00",
+      "command": "46",
+      "frame": "00 FF 46 B9",
+      "before": "01",
+      "after": "03"
+    },
+    {
+      "at": "2026-11-27T19:26:57.012+08:00",
+      "command": "47",
+      "frame": "00 FF 47 B8",
+      "before": "03",
+      "after": "07"
+    },
+    {
+      "at": "2026-11-27T19:27:04.826+08:00",
+      "command": "47",
+      "frame": "00 FF 47 B8",
+      "before": "07",
+      "after": "03"
+    }
+  ],
+  "final_reported_out": "00",
+  "user_observation": "按电源键、Mode 键后两盏灯依次亮起，蜂鸣器随两次静音键操作先响后停。",
+  "raw_log": "串口实测.txt",
+  "raw_log_sha256": "b591a6055f4f4ede7a8f6f7bde716a186808b54113f7c43f727085524fb86513",
+  "power_hold_observation": "现场观察确认，持续按住遥控器电源键时 D2 只切换一次。"
+}

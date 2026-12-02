@@ -1,0 +1,13 @@
+{
+  "method": "Cortex-M3 AXF instructions with modeled PA11 sensor, timers, GPIO and EXTI",
+  "hex_bytes": 6040,
+  "hex_sha256": "e3634e1b7b23dddeecc523f67839881371c1732aede95b38e47b88702e9651a1",
+  "checks": [
+    "Keil 0 errors / 0 warnings, all HEX bytes match ELF, vectors",
+    "PA11 reset, presence, convert, CRC, absence, 9-byte read",
+    "normal, equality limits, high, low, CRC fault, -55 to +125, near zero",
+    "eight display addresses, decimals, selected threshold, error indicator",
+    "PC13 heating light and TIM3_CH3 compare for error/temperature alarm envelopes",
+    "K1 select, K2 decrease, K3 increase, EXTI, 20 ms debounce and release"
+  ]
+}

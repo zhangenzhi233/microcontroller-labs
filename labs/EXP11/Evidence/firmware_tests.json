@@ -1,0 +1,111 @@
+{
+  "method": "Actual compiled ARM instructions with modeled MMIO/timestamps, plus HEX and ELF comparison. Not physical hardware.",
+  "targets": [
+    {
+      "target": "BOARD_C8_TEMP",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "f1ddf4df3009d9a88e36f3836d14c30e9339d912e44709b33e180e3bb2deb619",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15
+      },
+      "checks": {
+        "wire_transactions_hex": [
+          "CC 4E 4B 46 5F",
+          "CC 44",
+          "CC BE"
+        ],
+        "sensor_absent": "rejected",
+        "CRC_error_and_zero_scratchpad": "rejected",
+        "temperatures": [
+          [
+            "25.0000",
+            "OK"
+          ],
+          [
+            "-10.1250",
+            "LOW"
+          ],
+          [
+            "18.0000",
+            "OK"
+          ],
+          [
+            "28.0000",
+            "OK"
+          ],
+          [
+            "35.0000",
+            "HIGH"
+          ],
+          [
+            "85.0000",
+            "HIGH"
+          ],
+          [
+            "-55.0000",
+            "LOW"
+          ],
+          [
+            "125.0000",
+            "HIGH"
+          ]
+        ],
+        "thresholds": "low<high enforced"
+      }
+    },
+    {
+      "target": "SIM_R6_TEMP",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "fe316b95d6be331cbb3908aadce95902fb7876f76a76e434cfbcdb0a1bbfde3e",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15
+      },
+      "checks": {
+        "wire_transactions_hex": [
+          "CC 4E 4B 46 5F",
+          "CC 44",
+          "CC BE"
+        ],
+        "sensor_absent": "rejected",
+        "CRC_error_and_zero_scratchpad": "rejected",
+        "temperatures": [
+          [
+            "25.0000",
+            "OK"
+          ],
+          [
+            "-10.1250",
+            "LOW"
+          ],
+          [
+            "18.0000",
+            "OK"
+          ],
+          [
+            "28.0000",
+            "OK"
+          ],
+          [
+            "35.0000",
+            "HIGH"
+          ],
+          [
+            "85.0000",
+            "HIGH"
+          ],
+          [
+            "-55.0000",
+            "LOW"
+          ],
+          [
+            "125.0000",
+            "HIGH"
+          ]
+        ],
+        "thresholds": "low<high enforced"
+      }
+    }
+  ]
+}

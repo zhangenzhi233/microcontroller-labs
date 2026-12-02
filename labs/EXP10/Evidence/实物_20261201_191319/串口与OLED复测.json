@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-01T19:13:19.988+08:00",
+  "port": "COM10",
+  "baud": 9600,
+  "format": "8N1",
+  "application_reset": false,
+  "status": "OLED=0x3C MOTOR=OFF",
+  "prefix_sent_hex": "0c 55 41 52 54 31 30 20 4f 4b 0d 0a",
+  "prefix_received_hex": "0c 55 41 52 54 31 30 20 4f 4b 0d 0a",
+  "screenshot": "图4_串口助手回显.png",
+  "gui_text_sent": "Hello 123",
+  "gui_text_received": "Hello 123",
+  "screenshot_sha256": "d4f0bf27df5740e5977b8e823e347ed123e28ba20f8c0a41e6986f2917aede87"
+}

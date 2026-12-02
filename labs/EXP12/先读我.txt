@@ -1,0 +1,51 @@
+﻿实验十二 红外遥控信号解码与应用实验
+课程范围：依据攻略第35章，以串口打印地址、地址反码、命令和命令反码；课后题用三个命令分别切换 D2、D3 和蜂鸣器。D1 作为独立运行指示。
+
+普中精灵 STM32F103C8T6 使用 Keil5/Exp12.uvprojx。温控风扇选 PRECHIN_C8_IR_FAN，原课程的两灯与蜂鸣器选 PRECHIN_C8_IR。
+
+红外遥控温控风扇（扩展目标 PRECHIN_C8_IR_FAN）
+  固件在 HEX/PRECHIN_C8_IR_FAN.hex。2026-12-02 在普中精灵板上完成烧录、64 KB 全片读回校验和风扇实测。
+  断电接线。套件小直流电机的两根线分别接⑲号 J10 的 5V 和 O1（字母 O，数字 1），O1 由 PB8 经 ULN2003 驱动。DS18B20 按轮廓插 J9，数据脚 PA11。原配 OLED 直插②号 OLED1，SCL 接 PB6，SDA 接 PB7。红外接收头已接 PA8。需要观察右侧灯排时短接 J11。
+  开机进入 MANUAL，电机关闭。红色电源键直接开，右上角静音键直接关，蓝色播放键切换开关。三个键都直接进入手动档。即使探头仍热，遥控关机后也会保持停转。长按只执行一次。
+  短按 Mode 切换 AUTO 和 MANUAL。自动档默认达到 27 ℃ 启动，降到 26 ℃ 停止，中间保持上一次的状态。VOL− 或 VOL+ 每按一次把启动温度降低或提高 1 ℃，停机温度始终低 1 ℃。D2 亮表示电机驱动打开，D3 亮表示自动档。
+  OLED 依次显示模式与电机状态、当前温度、启动温度、停机温度。自动档若读到 NO SENSOR 或 DATA ERROR 会关闭电机，取得有效温度后恢复判断。手动档仍可直接试电机。
+  演示时先按红色电源键，观察转轴持续转动，再按静音键，观察转轴停下。按 Mode 进入 AUTO，将启动温度调到比室温高 1～2 ℃，捏暖探头直到转动。接着按静音键，在探头仍热时观察电机停下，再按 Mode 可恢复自动控制。
+  串口选 CH340 对应端口，本次为 COM10，115200、8N1。启动行是 NEC FAN READY。KEY 行四个字节依次为地址、地址反码、命令、命令反码。FAN 行给出模式、驱动开关、温度和启停门槛。实测遥控地址为 00，电源 45、Mode 46、静音 47、播放 44、VOL− 15、VOL+ 09 均为十六进制命令码。映射在 Keil5/User/Fan/fan.h。
+  实测时 OLED 正常显示，遥控开关能让电机实际转动和停下。自动档设为 25 ℃ 启动、24 ℃ 停止时，串口在 25.5 ℃ 记录到启动，24.9 ℃ 保持运行，降到 24.0 ℃ 后停止驱动。另一次将启动温度设为 22 ℃，在 22.9 ℃ 时按静音键，电机保持关闭，按 Mode 恢复自动后重新启动。
+  烧录前备份、读回校验、原始串口和实测结果位于 Evidence/实物风扇_20261202_173342_591479。测试结束后已复位至手动停机，启动温度恢复为 27 ℃，停机温度恢复为 26 ℃。
+
+普中精灵基础实验实物演示（目标 PRECHIN_C8_IR，固件 HEX/PRECHIN_C8_IR.hex）
+1. 红外接收头已经接到 PA8。底板右侧 LED 灯排的 D1（PA0）是运行灯，D2（PA1）和 D3（PA2）由遥控器控制。先断电确认灯排旁 J11 已短接。PB0 通过板载驱动连接无源蜂鸣器 BZ1，程序开启声音时输出 2 kHz 方波。精灵板使用板载线路，PB9 留空。
+2. 复现实验时使用底板的 USB 转 TTL 接口。串口助手选 CH340 对应端口，9600 波特、8 数据位、无校验、1 停止位，选择文本显示。程序复位后应显示 NEC READY，D1 闪烁。
+3. 遥控器对准板载接收头，每短按一次并松开，查看 KEY 后面四个十六进制数，依次是地址、地址反码、命令、命令反码。默认地址为 00。命令 45 切换灯排 D2，46 切换 D3，47 切换蜂鸣器，再次短按同一键即可关掉相应输出。灯排与数码管共用部分引脚，观察灯光以右侧 D2、D3 为准。
+4. 从两灯熄灭、蜂鸣器静音开始，依次短按上述三个键，预期 OUT 为 01、03、07。保持最后一个键约一秒，配套 NEC 遥控器的重复帧应显示 REP，OUT 继续为 07。松开后再短按该键，预期 OUT 回到 03，蜂鸣器停止。
+5. 本次使用 51 实验套件里的遥控器。首排从左到右实测为电源 45、Mode 46、静音 47，地址均为 00。更换遥控器时，先从 KEY 行读取地址和命令，再按需调整 Keil5/User/board.h 中 PRECHIN_C8 分支的 IR_ADDRESS 和三个 IR_COMMAND 常量。
+2026-11-27 实物结果。COM9 收到 NEC READY。电源键点亮 D2，Mode 键点亮 D3，静音键开启蜂鸣器，再次按下将其关闭。四次状态变化可在串口记录中查到，现场确认了两灯和声音。重复帧保持对应输出。原始串口记录、键值核对、烧录校验和烧录前备份位于 Evidence/实物上板_20261127_192531_133685。
+精灵板红外接收电路见普中科技《普中STM32精灵开发攻略》第 36 章
+https://blog.csdn.net/2501_92850798/article/details/150637452
+
+入口
+  Word 报告：report.docx
+  仿真：Proteus/EXP12.pdsprj；配套 HEX：Proteus/necir.hex
+  Keil 工程：Keil5/Exp12.uvprojx；应用源码：Keil5/User
+  独立核心板外接接线：实物接线图.png。普中精灵使用上方所列板载线路。
+  记录：Evidence/schematic.png、proteus_*.png、firmware_tests.json
+  编译日志：Keil5/Logs；原始固件：HEX；交付文件摘要：manifest.json
+
+运行与课后题
+1. 仿真已接 PB9→PB0 跳线，启动即约每 1.25 秒依次播放 45、46、47。串口 9600 8N1 显示 KEY 或 REP，依次打印地址、地址反码、命令、命令反码及输出掩码。PB9 回放的是解调后的数字包络，不是 38 kHz 载波或实际红外光路。
+2. 地址 00，命令 45 切换 D2(PA6)，46 切换 D3(PA7)，47 切换蜂鸣器驱动(PA8)。OUT 中位 0、1、2 对应三路输出。第一次循环从 00 依次到 01、03、07；下一轮同一按键翻转回去。最新有效帧 150 ms 内的重复帧只打印，不二次切换。
+3. 独立核心板搭配外接器件时使用 BOARD_C8_IR，不接 PB9→PB0。3.3 V、38 kHz 接收头 OUT 接 PB0，电源近端加 100 nF；按照具体型号数据表确认引脚。两路 LED 低有效，各自串 330 Ω；PA8 高有效，通过 1 kΩ＋NPN 驱动有源蜂鸣器（基极 10 kΩ 下拉）。仿真用示波器观察 PA8，未做声音测量。
+4. 若遥控器键码不同，先看四字节记录，再改 board.h 中与当前板型对应的地址、命令映射。只支持教材经典 NEC（地址及命令均带反码）；扩展地址 NEC 或其他协议不能直接驱动本逻辑。Proteus 图上的四个独立按键与红外输入无关。
+5. 代码入口：nec.c 解码与重复帧窗口；main.c 的红外边沿中断输入、consume() 输出动作及仅 SIM 编译的回放器。真实板目标不含测试发射器。
+
+工具与复核
+  使用 Keil µVision5（MDK-ARM，Arm Compiler 6；本机 6.24）及 Keil.STM32F1xx_DFP 2.4.1。工程内含 CMSIS 和所需 STM32 标准外设库，许可证见 Keil5/Licenses。不要选 C51 版 µVision。
+  共四个目标。PRECHIN_C8_IR_FAN 用于普中精灵遥控温控风扇，PRECHIN_C8_IR 用于普中精灵基础实验，BOARD_C8_IR 用于外接器件，SIM_R6_IR 用于原 Proteus 仿真。BOARD_C8=STM32F103C8T6（64 KB Flash/20 KB RAM），SIM_R6=STM32F103R6（32 KB Flash/10 KB RAM），均用 8 MHz HSI。
+  在 Keil 下拉选择目标后，使用“Rebuild all target files”（完整重编译）。手动 F7 后要把 Keil5/Objects/SIM_R6_IR/SIM_R6_IR.hex 复制覆盖 Proteus/necir.hex，方可运行新版本。也可在实验目录的 PowerShell 中运行 .\Tools\rebuild.ps1；该脚本重编全部目标并同步 HEX 和仿真副本。Keil 安装位置不同可传 -Keil 'D:/Keil/UV4/UV4.exe'。
+  验证预编译文件：Python 3 安装 unicorn==2.1.4、pyelftools==0.33 后，在本实验目录运行 python Tools/verify.py。脚本比较 Intel HEX 与包含调试符号的 AXF、检查中断向量、执行应用机器码并更新 Evidence/firmware_tests.json。它提供输入和寄存器模型，不是完整芯片或实物测量。
+  Proteus 使用含相应 STM32F103R6 / C8 模型的 8 Professional 版本；.pdsprj 与同目录 HEX 一起保留，可在新的解压目录运行。若固件未自动找到，在 U1 的 Program File 重选本目录的 necir.hex。
+  普中精灵风扇使用 PRECHIN_C8_IR_FAN.hex。原两灯与蜂鸣器的普中精灵程序为 PRECHIN_C8_IR.hex，基础版实测见 Word 报告第 7 页。独立核心板外接电路使用 BOARD_C8_IR.hex。
+
+资料：课程报告实验十二栏目；《普中STM32F1xx开发攻略》第35章（课后作业见正文第461页）；Vishay《Data Formats for IR Remote Control》，NEC 数据格式。
+Vishay Data Formats for IR Remote Control：https://www.vishay.com/docs/80071/dataform.pdf

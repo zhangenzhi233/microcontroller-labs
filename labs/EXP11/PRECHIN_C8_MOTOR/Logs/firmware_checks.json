@@ -1,0 +1,114 @@
+{
+  "method": "Cortex-M3 AXF instructions with modeled PA11 sensor, timers, GPIO and EXTI",
+  "hex_bytes": 6144,
+  "hex_sha256": "98759141b128ee321fee64ee0e94ffb7dc1533f23baa17c6f778b6d5a2174c34",
+  "checks": [
+    "Keil 0 errors / 0 warnings, all HEX bytes match ELF, vectors",
+    "PA11 reset, presence, convert, CRC, absence, 9-byte read",
+    "normal, equality limits, high, low, CRC fault, -55 to +125, near zero",
+    "eight display addresses, decimals, selected threshold, error indicator",
+    "PC13 heating light and TIM3_CH3 compare for error/temperature alarm envelopes",
+    "K1 select, K2 decrease, K3 increase, EXTI, 20 ms debounce and release"
+  ],
+  "测试方式": "执行扩展版 Cortex-M3 机器码，以模型提供 DS18B20、GPIO、USART 和时间输入。串口 MOTOR 记录 PB8 输出锁存位。",
+  "新增检查": [
+    "PB8 先置低再配置为推挽输出",
+    "温度上下限、故障、按键重新设限的驱动状态",
+    "高温保持 3 s，蜂鸣间歇与数码管扫描期间 PB8 持续为高",
+    "串口输出与 PB8、PC13 状态相符"
+  ],
+  "用例": [
+    {
+      "case": "首次测量前",
+      "uart": "T=-- C  L=18 H=28 SEL=L STATE=WAIT D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "正常温度",
+      "uart": "T=26.0000 C  L=18 H=28 SEL=L STATE=OK D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "恰等于上限",
+      "uart": "T=28.0000 C  L=18 H=28 SEL=L STATE=OK D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "超过上限一个 11 位温度步长",
+      "uart": "T=28.1250 C  L=18 H=28 SEL=L STATE=HIGH D2=OFF MOTOR=ON"
+    },
+    {
+      "case": "从高温回到上限",
+      "uart": "T=28.0000 C  L=18 H=28 SEL=L STATE=OK D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "恰等于下限",
+      "uart": "T=18.0000 C  L=18 H=28 SEL=L STATE=OK D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "低于下限",
+      "uart": "T=17.8750 C  L=18 H=28 SEL=L STATE=LOW D2=ON MOTOR=OFF"
+    },
+    {
+      "case": "恢复室温",
+      "uart": "T=26.0000 C  L=18 H=28 SEL=L STATE=OK D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "26 ℃ 时把上限调至 27 ℃",
+      "uart": "T=26.0000 C  L=18 H=27 SEL=H STATE=OK D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "26 ℃ 时把上限调至 26 ℃",
+      "uart": "T=26.0000 C  L=18 H=26 SEL=H STATE=OK D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "26 ℃ 时把上限调至 25 ℃",
+      "uart": "T=26.0000 C  L=18 H=25 SEL=H STATE=HIGH D2=OFF MOTOR=ON"
+    },
+    {
+      "case": "调回上限 26 ℃",
+      "uart": "T=26.0000 C  L=18 H=26 SEL=H STATE=OK D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "故障前的有效高温",
+      "uart": "T=29.0000 C  L=18 H=26 SEL=H STATE=HIGH D2=OFF MOTOR=ON"
+    },
+    {
+      "case": "运行中故障 NO SENSOR",
+      "uart": "T=-- C  L=18 H=26 SEL=H STATE=NO SENSOR D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "故障前的有效高温",
+      "uart": "T=29.0000 C  L=18 H=26 SEL=H STATE=HIGH D2=OFF MOTOR=ON"
+    },
+    {
+      "case": "运行中故障 CRC ERROR",
+      "uart": "T=-- C  L=18 H=26 SEL=H STATE=CRC ERROR D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "故障前的有效高温",
+      "uart": "T=29.0000 C  L=18 H=26 SEL=H STATE=HIGH D2=OFF MOTOR=ON"
+    },
+    {
+      "case": "运行中故障 DATA ERROR",
+      "uart": "T=-- C  L=18 H=26 SEL=H STATE=DATA ERROR D2=OFF MOTOR=OFF"
+    },
+    {
+      "case": "恢复有效测量",
+      "uart": "T=24.0000 C  L=18 H=26 SEL=H STATE=OK D2=OFF MOTOR=OFF"
+    }
+  ],
+  "实物联动": "2026-12-01，经实物观察确认超过上限后转动，回落后停转。串口记录为上限 28 ℃，28.2500 ℃ 时 MOTOR=ON，回到 28.0000 ℃ 时 MOTOR=OFF。",
+  "主循环复核": {
+    "入口": "main()，执行已编译固件的启动、转换调度、单总线读取、状态判断和串口输出",
+    "输入": "PA11 单总线模型，先后提供 23.75、28.125、28、17.875、29.5 ℃，最后模拟探头掉线",
+    "模拟串口输出": [
+      "EXP11 PRECHIN C8 TEMP MOTOR  J9=PA11 J10=PB8",
+      "T=-- C  L=18 H=28 SEL=L STATE=WAIT D2=OFF MOTOR=OFF",
+      "T=23.7500 C  L=18 H=28 SEL=L STATE=OK D2=OFF MOTOR=OFF",
+      "T=28.1250 C  L=18 H=28 SEL=L STATE=HIGH D2=OFF MOTOR=ON",
+      "T=28.0000 C  L=18 H=28 SEL=L STATE=OK D2=OFF MOTOR=OFF",
+      "T=17.8750 C  L=18 H=28 SEL=L STATE=LOW D2=ON MOTOR=OFF",
+      "T=29.5000 C  L=18 H=28 SEL=L STATE=HIGH D2=OFF MOTOR=ON",
+      "T=-- C  L=18 H=28 SEL=L STATE=NO SENSOR D2=OFF MOTOR=OFF"
+    ]
+  },
+  "实物记录": "Logs/实物_20261201_193617_373943/实物启停记录.json"
+}

@@ -1,0 +1,172 @@
+{
+  "method": "Actual compiled ARM instructions with modeled MMIO/timestamps, plus HEX and ELF comparison. Not physical hardware.",
+  "targets": [
+    {
+      "target": "BOARD_C8_IR",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "9695a76fad20fb01d1bb76771ec0f52658920660e924570c328b2468e5accb3a",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15,
+        "TIM2_IRQHandler": 44,
+        "EXTI0_IRQHandler": 22
+      },
+      "checks": {
+        "decoded_events": [
+          [
+            0,
+            69,
+            0
+          ],
+          [
+            0,
+            69,
+            1
+          ],
+          [
+            0,
+            70,
+            0
+          ],
+          [
+            0,
+            71,
+            0
+          ]
+        ],
+        "cases": "valid, both inverted-byte failures, bad mark, missing leader, fresh/stale/orphan repeat, recovery, 32-bit timestamp wrap"
+      }
+    },
+    {
+      "target": "SIM_R6_IR",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "5df1ee540751fa5bf7b830363703900946c9e05b72613469633cbc16c79982b3",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15,
+        "TIM2_IRQHandler": 44,
+        "EXTI0_IRQHandler": 22
+      },
+      "checks": {
+        "decoded_events": [
+          [
+            0,
+            69,
+            0
+          ],
+          [
+            0,
+            69,
+            1
+          ],
+          [
+            0,
+            70,
+            0
+          ],
+          [
+            0,
+            71,
+            0
+          ]
+        ],
+        "cases": "valid, both inverted-byte failures, bad mark, missing leader, fresh/stale/orphan repeat, recovery, 32-bit timestamp wrap"
+      }
+    },
+    {
+      "target": "PRECHIN_C8_IR",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "eedf0d032e0ac1593a23039dcdf349204d57e4f86381e7e9cbc90c869f2c46c6",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15,
+        "TIM2_IRQHandler": 44,
+        "EXTI9_5_IRQHandler": 39
+      },
+      "checks": {
+        "decoded_events": [
+          [
+            0,
+            69,
+            0
+          ],
+          [
+            0,
+            69,
+            1
+          ],
+          [
+            0,
+            70,
+            0
+          ],
+          [
+            0,
+            71,
+            0
+          ]
+        ],
+        "cases": "valid, both inverted-byte failures, bad mark, missing leader, fresh/stale/orphan repeat, recovery, 32-bit timestamp wrap",
+        "board_io": {
+          "input": "Modeled PA8 edges through EXTI8, including TIM2 wrap",
+          "outputs": "PA0 heartbeat, active-low PA1/PA2, PB0 TIM3_CH3 2 kHz",
+          "uart_lines": [
+            "KEY 00 FF 45 BA OUT=01",
+            "REP 00 FF 45 BA OUT=01",
+            "KEY 00 FF 46 B9 OUT=03",
+            "KEY 00 FF 47 B8 OUT=07",
+            "REP 00 FF 47 B8 OUT=07",
+            "KEY 01 FE 45 BA OUT=07",
+            "KEY 00 FF 00 FF OUT=07",
+            "KEY 00 FF 45 BA OUT=06",
+            "KEY 00 FF 46 B9 OUT=04",
+            "KEY 00 FF 47 B8 OUT=00"
+          ]
+        }
+      }
+    },
+    {
+      "target": "PRECHIN_C8_IR_FAN",
+      "build": "0 errors, 0 warnings",
+      "hex_sha256": "c5c7501f293309764e88ce70599d47881fd5837ebcfd31ade0a826ecde51f310",
+      "vectors": {
+        "Reset_Handler": 1,
+        "SysTick_Handler": 15,
+        "TIM2_IRQHandler": 44,
+        "EXTI9_5_IRQHandler": 39
+      },
+      "checks": {
+        "decoded_events": [
+          [
+            0,
+            69,
+            0
+          ],
+          [
+            0,
+            69,
+            1
+          ],
+          [
+            0,
+            70,
+            0
+          ],
+          [
+            0,
+            71,
+            0
+          ]
+        ],
+        "cases": "valid, both inverted-byte failures, bad mark, missing leader, fresh/stale/orphan repeat, recovery, 32-bit timestamp wrap",
+        "fan": {
+          "input": "Encoded NEC edges on PA8, including repeat, unknown command and foreign address; real PA11 1-Wire transactions",
+          "manual": "Boot OFF; repeated ON and OFF are idempotent; play toggles once; manual OFF persists at 31 C",
+          "auto": "27 C starts, 26 C stops; both previous states retained at 26.5 C; threshold edits reevaluate immediately",
+          "sensor": "375 ms conversion allowed; commands processed while converting; CRC and absent probe stop AUTO; recovery and manual operation verified",
+          "outputs": "PB8 motor drive, D2/D3 indicators, four 16-character OLED text rows in RAM and USART1 at 115200, no physical board"
+        }
+      }
+    }
+  ]
+}

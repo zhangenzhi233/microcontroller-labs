@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-16",
+  "builds": [
+    {
+      "target": "PRECHIN_C8_Zero",
+      "compile": "0 errors, 0 warnings",
+      "hex_bytes": 1056,
+      "initial_sp": "0x20000408",
+      "reset_vector": "0x8000101",
+      "sha256": "893fa046dcacf2085507689549eabb3e01df2652e802d6b1bdf0c99a7fe477c7"
+    },
+    {
+      "target": "PRECHIN_C8_Hex",
+      "compile": "0 errors, 0 warnings",
+      "hex_bytes": 1136,
+      "initial_sp": "0x20000408",
+      "reset_vector": "0x8000101",
+      "sha256": "67c19a1ee6bb0c3e065095f977e958736ca3599c9462cde2ecb61558a7ede8e5"
+    },
+    {
+      "target": "PRECHIN_C8_Countdown",
+      "compile": "0 errors, 0 warnings",
+      "hex_bytes": 1136,
+      "initial_sp": "0x20000408",
+      "reset_vector": "0x8000101",
+      "sha256": "deaeb0fa7c54244b782f68681f35854ada00f2ac5140a5082affd616e85b6610"
+    },
+    {
+      "target": "PRECHIN_C8_Countdown_Beep",
+      "compile": "0 errors, 0 warnings",
+      "hex_bytes": 1448,
+      "initial_sp": "0x20000408",
+      "reset_vector": "0x8000101",
+      "sha256": "553a0a0ae383c01243a0630942baaadc8411ed8511a5d24f7430b7a9394d15ad"
+    }
+  ],
+  "hex_checksums": "passed",
+  "startup_vectors": "passed",
+  "all_sources_inside_project": true,
+  "original_three_target_settings_unchanged": true,
+  "original_three_hex_identical_to_previous_build": true,
+  "new_buzzer_pin": "PB0 / TIM3_CH3, default mapping",
+  "timer_configuration_review": {
+    "timer_hz": 8000000,
+    "prescaler": 7,
+    "auto_reload": 499,
+    "compare_on": 250,
+    "compare_off": 0,
+    "nominal_tone_hz": 2000,
+    "nominal_duty_percent": 50,
+    "systick_reload": 7999,
+    "nominal_tick_ms": 1
+  },
+  "countdown_code_review": {
+    "start": 9,
+    "stop": 0,
+    "nominal_seconds": 9,
+    "beep_periods_ms": [
+      1000,
+      500,
+      250,
+      125
+    ],
+    "short_tone_ms": 60,
+    "finish_tone_ms": 2000,
+    "terminal_state": "display 0, buzzer off, restart with RST"
+  },
+  "new_feature_simulated": false,
+  "physical_hardware_tested": false
+}

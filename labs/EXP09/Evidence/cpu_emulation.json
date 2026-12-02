@@ -1,0 +1,297 @@
+{
+  "method": "Unicorn executes actual ARM AXF instructions; MMIO flags/GPIO and interrupt arrivals are modeled by this harness. Not full Proteus or physical hardware timing measurement.",
+  "results": [
+    {
+      "target": "SIM_R6_EXTI",
+      "tests": "all 16 key transitions, latched D1-D3, 20ms debounce, hold, shared IRQ both flags",
+      "transitions": [
+        {
+          "from_key": 1,
+          "key": 1,
+          "lit_after_release": [
+            1
+          ]
+        },
+        {
+          "from_key": 1,
+          "key": 2,
+          "lit_after_release": [
+            1,
+            2
+          ]
+        },
+        {
+          "from_key": 1,
+          "key": 3,
+          "lit_after_release": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "from_key": 1,
+          "key": 4,
+          "lit_after_release": []
+        },
+        {
+          "from_key": 2,
+          "key": 1,
+          "lit_after_release": [
+            1
+          ]
+        },
+        {
+          "from_key": 2,
+          "key": 2,
+          "lit_after_release": [
+            1,
+            2
+          ]
+        },
+        {
+          "from_key": 2,
+          "key": 3,
+          "lit_after_release": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "from_key": 2,
+          "key": 4,
+          "lit_after_release": []
+        },
+        {
+          "from_key": 3,
+          "key": 1,
+          "lit_after_release": [
+            1
+          ]
+        },
+        {
+          "from_key": 3,
+          "key": 2,
+          "lit_after_release": [
+            1,
+            2
+          ]
+        },
+        {
+          "from_key": 3,
+          "key": 3,
+          "lit_after_release": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "from_key": 3,
+          "key": 4,
+          "lit_after_release": []
+        },
+        {
+          "from_key": 4,
+          "key": 1,
+          "lit_after_release": [
+            1
+          ]
+        },
+        {
+          "from_key": 4,
+          "key": 2,
+          "lit_after_release": [
+            1,
+            2
+          ]
+        },
+        {
+          "from_key": 4,
+          "key": 3,
+          "lit_after_release": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "from_key": 4,
+          "key": 4,
+          "lit_after_release": []
+        }
+      ],
+      "pass": true
+    },
+    {
+      "target": "SIM_R6_BUZZER",
+      "tests": "PWM MOE, initial mute, 500-4000Hz clamps, 10/25/50% duty, mute",
+      "pass": true
+    },
+    {
+      "target": "SIM_R6_TIM2_500ms",
+      "tests": "PSC/ARR, UG flag clearing, interrupt enabled, four ISR toggles, concurrent heartbeat",
+      "configured_interval_ms": 500,
+      "pass": true
+    },
+    {
+      "target": "SIM_R6_TIM2_1s",
+      "tests": "PSC/ARR, UG flag clearing, interrupt enabled, four ISR toggles, concurrent heartbeat",
+      "configured_interval_ms": 1000,
+      "pass": true
+    },
+    {
+      "target": "SIM_R6_TIM3_250ms",
+      "tests": "PSC/ARR, UG flag clearing, interrupt enabled, four ISR toggles, concurrent heartbeat",
+      "configured_interval_ms": 250,
+      "pass": true
+    },
+    {
+      "target": "BOARD_C8_EXTI",
+      "tests": "all 16 key transitions, latched D1-D3, 20ms debounce, hold, shared IRQ both flags",
+      "transitions": [
+        {
+          "from_key": 1,
+          "key": 1,
+          "lit_after_release": [
+            1
+          ]
+        },
+        {
+          "from_key": 1,
+          "key": 2,
+          "lit_after_release": [
+            1,
+            2
+          ]
+        },
+        {
+          "from_key": 1,
+          "key": 3,
+          "lit_after_release": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "from_key": 1,
+          "key": 4,
+          "lit_after_release": []
+        },
+        {
+          "from_key": 2,
+          "key": 1,
+          "lit_after_release": [
+            1
+          ]
+        },
+        {
+          "from_key": 2,
+          "key": 2,
+          "lit_after_release": [
+            1,
+            2
+          ]
+        },
+        {
+          "from_key": 2,
+          "key": 3,
+          "lit_after_release": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "from_key": 2,
+          "key": 4,
+          "lit_after_release": []
+        },
+        {
+          "from_key": 3,
+          "key": 1,
+          "lit_after_release": [
+            1
+          ]
+        },
+        {
+          "from_key": 3,
+          "key": 2,
+          "lit_after_release": [
+            1,
+            2
+          ]
+        },
+        {
+          "from_key": 3,
+          "key": 3,
+          "lit_after_release": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "from_key": 3,
+          "key": 4,
+          "lit_after_release": []
+        },
+        {
+          "from_key": 4,
+          "key": 1,
+          "lit_after_release": [
+            1
+          ]
+        },
+        {
+          "from_key": 4,
+          "key": 2,
+          "lit_after_release": [
+            1,
+            2
+          ]
+        },
+        {
+          "from_key": 4,
+          "key": 3,
+          "lit_after_release": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "from_key": 4,
+          "key": 4,
+          "lit_after_release": []
+        }
+      ],
+      "pass": true
+    },
+    {
+      "target": "BOARD_C8_BUZZER",
+      "tests": "PWM MOE, initial mute, 500-4000Hz clamps, 10/25/50% duty, mute",
+      "pass": true
+    },
+    {
+      "target": "BOARD_C8_TIM4_500ms",
+      "tests": "PSC/ARR, UG flag clearing, interrupt enabled, four ISR toggles, concurrent heartbeat",
+      "configured_interval_ms": 500,
+      "pass": true
+    },
+    {
+      "target": "BOARD_C8_TIM4_1s",
+      "tests": "PSC/ARR, UG flag clearing, interrupt enabled, four ISR toggles, concurrent heartbeat",
+      "configured_interval_ms": 1000,
+      "pass": true
+    },
+    {
+      "target": "BOARD_C8_TIM3_250ms",
+      "tests": "PSC/ARR, UG flag clearing, interrupt enabled, four ISR toggles, concurrent heartbeat",
+      "configured_interval_ms": 250,
+      "pass": true
+    }
+  ]
+}

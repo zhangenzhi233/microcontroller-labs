@@ -1,0 +1,46 @@
+实验十  STM32 异步串口通信
+
+打开工程
+  Keil 5 工程        Keil5\Exp10.uvprojx
+  普中精灵板固件    HEX\PRECHIN_C8_USART1_IO.hex（回显、OLED 和直流电机）
+  仅做串口回显      HEX\PRECHIN_C8_USART1.hex
+  基础 Proteus      Proteus\EXP10.pdsprj，配套 uart0.hex
+  课后 Proteus      Proteus\USART3_C8.pdsprj，配套 uart3.hex
+  实验报告          report.docx
+  本次实物记录      Evidence\实物_20261130_144550
+
+在普中精灵板上复现
+  1. 用底板 USB 下载口连接电脑。P4 沿用原配跳线，A9 连 UR，A10 连 UT。两对跳线分别连接 USART1 与板载 CH340。普通串口助手选实际出现的 CH340 端口，本次为 COM9。设 9600 bit/s、8 位数据、无校验、1 位停止、无流控，选择文本发送，关闭本地回显。
+  2. 在 PZ-ISP 中用 STM32Fxxx 模式下载 PRECHIN_C8_USART1_IO.hex，再让串口助手独占该端口。仅做基础回显也可下载 PRECHIN_C8_USART1.hex。普中精灵板的 D1 接 PA0，经 J11 使能，低电平点亮，每 200 ms 翻转一次。
+  3. 输入 test123，接收区应显示一次 test123。原配小屏直插图中②号 OLED1，板上已连 SCL=PB6、SDA=PB7。本次模块的 7 位 I²C 地址为 0x3C。显示支持可打印的 ASCII 字符，16 列、4 行。CR、LF 或 CRLF 都换一行，填满后自动换行、滚屏。用十六进制发送 0C 可清屏。
+  4. 例子：先发送十六进制 0C，再切回文本，发送 UART10 OK 并换行，最后发送 Hello 123。若助手不便切换格式，可以复位后直接发送两行。第一行显示 UART10 OK，第二行显示 Hello 123。普通输入不会驱动电机。
+  5. 电机接线时先断电。套件小直流电机两根线分别接底板左侧⑲号 J10 的 5V 和 O1（字母 O、数字 1）。PB8 控制 ULN2003 的第一路，输出为开集电极，上电默认关断。电机由 J10 供电。标题为「实物接线图」的旧图画的是通用 C8 核心板；本套件使用这里的板载接线。
+
+串口电机指令（USART1，英语大写，发送时勾选“加回车换行”）
+  MOTOR ON      持续运行，直到收到 MOTOR OFF 或开发板断电/复位。
+  MOTOR OFF     关闭电机驱动。
+  MOTOR TEST    开启驱动约 1.5 秒，由单片机自动关闭。
+  STATUS        查询 OLED 的应答地址和 PB8 输出状态，例如 OLED=0x3C MOTOR=OFF。
+  命令必须独占一行，以回车或换行结束。STATUS 返回控制脚状态；实际转动由观察转轴确认。持续运行时若电脑失去串口，直接断开底板供电即可停机。
+
+2026-11-30 实物结果
+  USART1 在 COM9、9600 8N1 下，test123、随机字符串和二进制样本全部原样返回。用户在②号实物 OLED 上确认第一行 UART10 OK、第二行 Hello 123。
+  1.5 秒点动时，驱动状态由 OFF 变为 ON 后自动回到 OFF，观察到转轴未动。改发 MOTOR ON 后，用户确认转轴持续旋转。本次最后由使用者拔下 USB，确认转轴停止；持续转动期间的串口停机未收到回执。逐条收发记录和实物观察均在 Evidence 的实物目录中。
+
+原课程题与 Proteus
+  基础图使用 STM32F103R6 和 USART1，终端 9600 8N1。打开 EXP10.pdsprj 后按左下角运行，在 Virtual Terminal 输入 test123。课后图使用 STM32F103C8 和 USART3，终端 115200 8N1，输入 uart3 或 115200。仿真终端关闭本地回显，HEX 与 .pdsprj 保存在同一目录。
+  课后要求将回显改为 USART3 的 PB10/TX 和 PB11/RX。本次已保留原生仿真及截图。若在精灵板上另做课后实物，保持扩展固件，断电后移开 P4 上两只 USART1 短接帽，用两根跳线把 UR 接 PB10，UT 接 PB11。重新上电后选原 CH340 端口和 115200 8N1，仅做回显。结束后断电，将 P4 恢复到 A9–UR、A10–UT，以便下载和使用屏幕、电机。也可另用独立 3.3 V USB-TTL 并共地；教材的 DB9 COM3 另需 RS-232 电平转换。
+  旧通用核心板图中的 PA5 指示灯接法适用于 BOARD_C8_*，普中精灵板固件用 PA0 驱动底板 D1。屏幕和电机扩展在普中实物上运行。
+
+源码与验证
+  Keil5\User\main.c 为单串口中断回显。app_io.c 为普中板双串口中断处理；panel.c 处理换行和指令；oled.c 驱动原配小屏；board.c 配置时钟、引脚与串口。
+  PRECHIN_C8_USART1_IO 和 PRECHIN_C8_USART1 分别用于普中板扩展与基础实验。BOARD_C8_USART1 和 BOARD_C8_USART3 保留通用 C8 实验。SIM_R6_USART1 用于 R6 基础仿真。
+  Keil µVision 5 使用 MDK-ARM、Arm Compiler 6（本机 6.24）与 Keil.STM32F1xx_DFP 2.4.1。工程内有 CMSIS 及所需标准外设库。全部目标均使用 8 MHz HSI。PowerShell 中运行 .\Tools\rebuild.ps1 可重编全部目标并同步 HEX 和 Proteus 所用固件。Keil 安装路径不同可传 -Keil 参数。
+  安装 Python 的 unicorn==2.1.4 与 pyelftools==0.33 后，运行 python Tools/verify.py 可校验 AXF/HEX、执行编译后的中断处理程序，并复核扩展目标的显示换行、电机指令和计时关断。每个目标的检查记录在 Evidence\firmware_tests.json。Proteus 原始观察与截图见 Evidence\simulation_verified.json。实物串口日志、烧录前备份及整片回读校验在 Evidence\实物_20261130_144550。
+
+资料
+  课程《普中STM32F1xx开发攻略》第 21 章及课后题。
+  普中科技《普中STM32精灵开发攻略》第 2 章开发板功能及使用介绍  https://blog.csdn.net/2501_92850798/article/details/149668892
+  普中科技《普中STM32精灵开发攻略》第 18 章直流电机实验  https://blog.csdn.net/2501_92850798/article/details/150262648
+  普中科技《普中STM32精灵开发攻略》第 37 章 OLED 液晶显示实验  https://blog.csdn.net/2501_92850798/article/details/150758386
+  ST《STM32F103x8 / xB datasheet》 https://www.st.com/resource/en/datasheet/stm32f103c8.pdf

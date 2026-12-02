@@ -1,0 +1,32 @@
+[
+  [
+    "01_EXTI_LED",
+    "EXTI FOUR KEYS",
+    "exti9.hex",
+    "SIM_R6_EXTI"
+  ],
+  [
+    "02_EXTI_BUZZER",
+    "EXTI PWM BUZZER",
+    "buzz9.hex",
+    "SIM_R6_BUZZER"
+  ],
+  [
+    "03_TIM2_500ms",
+    "TIM2 500ms",
+    "tim50.hex",
+    "SIM_R6_TIM2_500ms"
+  ],
+  [
+    "04_TIM2_1s",
+    "TIM2 1s",
+    "tim1s.hex",
+    "SIM_R6_TIM2_1s"
+  ],
+  [
+    "05_TIM3_250ms",
+    "TIM3 250ms",
+    "tim25.hex",
+    "SIM_R6_TIM3_250ms"
+  ]
+]

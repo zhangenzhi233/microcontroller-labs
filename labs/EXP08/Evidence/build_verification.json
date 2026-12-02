@@ -1,0 +1,45 @@
+{
+  "builds": [
+    {
+      "target": "SIM_R6_Hex",
+      "build": "0 errors, 0 warnings",
+      "records": 63,
+      "bytes": 952,
+      "initial_sp": "0x20000408",
+      "reset_vector": "0x8000101",
+      "sha256": "36f02743ee17bc2f9f68982935d8881533caf027495afa7a884689c05a5e8dba"
+    },
+    {
+      "target": "SIM_R6_Countdown",
+      "build": "0 errors, 0 warnings",
+      "records": 63,
+      "bytes": 960,
+      "initial_sp": "0x20000408",
+      "reset_vector": "0x8000101",
+      "sha256": "20d162ef4188ca9e18625c708b521df6f746e5ca98a770d3be0f0f719b7d7fcc"
+    },
+    {
+      "target": "BOARD_C8_Hex",
+      "build": "0 errors, 0 warnings",
+      "records": 63,
+      "bytes": 960,
+      "initial_sp": "0x20000408",
+      "reset_vector": "0x8000101",
+      "sha256": "c322901fc1ccbaaa036b10145b758728cb8ce1df3de7e5896ad3aa15fe9f756c"
+    },
+    {
+      "target": "BOARD_C8_Countdown",
+      "build": "0 errors, 0 warnings",
+      "records": 64,
+      "bytes": 968,
+      "initial_sp": "0x20000408",
+      "reset_vector": "0x8000101",
+      "sha256": "8fdffbfcf6d9eabe2fc14cf8cc6c4831bcd088e202ad36e571fd13d67b6ae844"
+    }
+  ],
+  "intel_hex_checksums": "passed",
+  "startup_vectors": "passed",
+  "segment_table_all_16": "passed",
+  "project_firmware_matches": "passed",
+  "physical_hardware_tested": false
+}

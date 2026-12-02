@@ -1,0 +1,20 @@
+﻿实验七  STM32 标准库 GPIO 仿真
+
+1. 点按切换 LED
+用 Proteus 8.17 打开 Proteus/02_Key_Toggle.pdsprj。U1 的 Program File 为同目录的 input.hex。
+点击左下角 ▶ 运行。单击常开按钮两触点上方的小横杆并松手，第一次保持亮，第二次保持灭，第三次再亮。
+点击右侧小圆点会锁定或释放触点。平时点按使用中间的小横杆。
+工程初始 LED 熄灭。更换 HEX 时先点 ■ 停止，再运行以重新载入。
+
+2. LED 闪烁
+打开 Proteus/01_LED_Blink.pdsprj 并运行。U1 读取 blink.hex，亮、灭各约 500 ms。
+
+3. 修改和编译
+打开 Keil5/Exp07_GPIO.uvprojx，主程序为 Keil5/User/main.c。选择 SIM_R6_Key 或 SIM_R6_Blink，按 F7 编译。
+芯片采用 STM32F103R6，Keil.STM32F1xx_DFP 2.4.1，Arm Compiler 6。库源码和启动文件随项目提供。
+将 Objects/目标名/目标名.hex 复制到 Proteus 目录。按键目标命名为 input.hex，闪烁目标命名为 blink.hex。
+HEX 目录中已保存两个目标的最终固件。移动工程时请连同同目录的 HEX 一起移动。
+
+4. 实验结果
+报告以桌面实验六报告为模板，共五页。图1为电路，图2为同一次仿真中的四张截图。
+Evidence/toggle_0_off.png 至 toggle_3_on.png 记录上电，以及连续三次松开后的灯态。

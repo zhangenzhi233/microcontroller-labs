@@ -1,0 +1,1 @@
+PASS: stable press, long hold, release bounce, short pulse, hidden edge, uint32 wrap, boot-held, EXTI requirement

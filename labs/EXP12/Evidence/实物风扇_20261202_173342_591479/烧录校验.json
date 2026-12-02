@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-02T17:35:00.734+08:00",
+  "target": "PRECHIN_C8_IR_FAN",
+  "port": "COM10",
+  "device_id": "0x410",
+  "flash_kib": 64,
+  "bootloader_version": "0x22",
+  "same_mcu_as_previous": true,
+  "hex": "HEX/PRECHIN_C8_IR_FAN.hex",
+  "hex_sha256": "c5c7501f293309764e88ce70599d47881fd5837ebcfd31ade0a826ecde51f310",
+  "application_bytes": 8528,
+  "changed_pages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "backup_file": "烧录前备份.bin",
+  "backup_sha256": "a5d06d8586734fcb2dad12737795dce13907d19ba9a9c7c33ea0572eaf1e7f8b",
+  "readback_bytes": 65536,
+  "readback_sha256": "9decf8a642422380af53a3fbd26657d203383f9383aa638f6b53782ce7def3e7",
+  "verified_entire_flash": true,
+  "reset_to_application": true
+}

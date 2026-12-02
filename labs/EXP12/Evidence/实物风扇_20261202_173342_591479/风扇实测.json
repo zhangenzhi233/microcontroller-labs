@@ -1,0 +1,141 @@
+{
+  "target": "PRECHIN_C8_IR_FAN",
+  "port": "COM10",
+  "serial": "115200 8N1",
+  "verified_flash": "烧录校验.json",
+  "trace": "串口实测.txt",
+  "trace_sha256": "72cfb959c47ecd29d504045e419263f837566df51587d52ae4e1812edaafbe13",
+  "remote_address_hex": "00",
+  "keycodes_hex": {
+    "电源": "45",
+    "Mode": "46",
+    "静音": "47",
+    "播放": "44",
+    "VOL−": "15",
+    "VOL+": "09"
+  },
+  "full_frames_by_code": {
+    "09": 10,
+    "15": 17,
+    "19": 1,
+    "40": 6,
+    "43": 2,
+    "44": 10,
+    "45": 5,
+    "46": 5,
+    "47": 6
+  },
+  "repeat_frames_by_code": {
+    "09": 15,
+    "15": 16,
+    "19": 1,
+    "40": 17,
+    "43": 3,
+    "44": 10,
+    "45": 7,
+    "46": 4,
+    "47": 9
+  },
+  "all_inverted_bytes_valid": true,
+  "physical_observations": [
+    "短按红色电源键后电机持续转动，短按静音键后停下。OLED 正常显示。",
+    "蓝色播放键长按时只启动一次，抬手后再短按可停转。音量键调温正常。",
+    "OLED 显示 AUTO 后捏暖探头，电机实际转动。",
+    "探头温度在当前启动值之上时，静音键能让电机停止，切回 AUTO 后电机重新转动。"
+  ],
+  "manual_start_stop": [
+    {
+      "time": "2026-12-02T17:36:34.151+08:00",
+      "mode": "MANUAL",
+      "drive": "ON",
+      "temp_c": 22.9,
+      "start_c": 27,
+      "stop_c": 26
+    },
+    {
+      "time": "2026-12-02T17:36:35.999+08:00",
+      "mode": "MANUAL",
+      "drive": "OFF",
+      "temp_c": 22.9,
+      "start_c": 27,
+      "stop_c": 26
+    }
+  ],
+  "threshold_keys": [
+    {
+      "time": "2026-12-02T17:40:22.039+08:00",
+      "mode": "MANUAL",
+      "drive": "OFF",
+      "temp_c": 22.3,
+      "start_c": 26,
+      "stop_c": 25
+    },
+    {
+      "time": "2026-12-02T17:40:22.820+08:00",
+      "mode": "MANUAL",
+      "drive": "OFF",
+      "temp_c": 22.3,
+      "start_c": 27,
+      "stop_c": 26
+    }
+  ],
+  "auto_warm_cool": [
+    {
+      "time": "2026-12-02T17:41:26.299+08:00",
+      "mode": "AUTO",
+      "drive": "ON",
+      "temp_c": 25.5,
+      "start_c": 25,
+      "stop_c": 24
+    },
+    {
+      "time": "2026-12-02T17:41:30.358+08:00",
+      "mode": "AUTO",
+      "drive": "ON",
+      "temp_c": 24.9,
+      "start_c": 25,
+      "stop_c": 24
+    },
+    {
+      "time": "2026-12-02T17:41:34.418+08:00",
+      "mode": "AUTO",
+      "drive": "OFF",
+      "temp_c": 24.0,
+      "start_c": 25,
+      "stop_c": 24
+    }
+  ],
+  "remote_stop_above_setpoint": {
+    "stop": {
+      "time": "2026-12-02T17:42:48.484+08:00",
+      "mode": "MANUAL",
+      "drive": "OFF",
+      "temp_c": 22.9,
+      "start_c": 22,
+      "stop_c": 21
+    },
+    "resume": {
+      "time": "2026-12-02T17:42:56.716+08:00",
+      "mode": "AUTO",
+      "drive": "ON",
+      "temp_c": 22.3,
+      "start_c": 22,
+      "stop_c": 21
+    },
+    "held_off_seconds": 8.232,
+    "samples_at_or_above_setpoint_while_off": 5
+  },
+  "serial_interruption": {
+    "last_line_before_interruption": "2026-12-02T17:37:16.433+08:00",
+    "windows_error": 5,
+    "resumed_at_same_port": true
+  },
+  "final_state_after_reset": {
+    "time": "2026-12-02T17:43:36.504+08:00",
+    "mode": "MANUAL",
+    "drive": "OFF",
+    "temp_c": 22.6,
+    "start_c": 27,
+    "stop_c": 26
+  }
+}

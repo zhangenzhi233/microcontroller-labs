@@ -1,0 +1,12 @@
+[
+  "SIM_R6_EXTI",
+  "SIM_R6_BUZZER",
+  "SIM_R6_TIM2_500ms",
+  "SIM_R6_TIM2_1s",
+  "SIM_R6_TIM3_250ms",
+  "BOARD_C8_EXTI",
+  "BOARD_C8_BUZZER",
+  "BOARD_C8_TIM4_500ms",
+  "BOARD_C8_TIM4_1s",
+  "BOARD_C8_TIM3_250ms"
+]

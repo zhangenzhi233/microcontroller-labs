@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-23T14:53:05+08:00",
+  "port": "COM9",
+  "interface": "USB-SERIAL CH340 / USART bootloader",
+  "device_id": "0x410",
+  "reported_flash_kib": 64,
+  "rom_version": "0x22",
+  "application_flash_start": "0x8000000",
+  "target": "PRECHIN_C8_EXTI",
+  "hex_file_sha256": "e3f3b5cdfc9de41847336a1818dc860c43e5b69ac4016cdbc437138cd894254b",
+  "firmware_bytes_verified": 1896,
+  "pages_verified_bytes": 2048,
+  "byte_for_byte_match": true,
+  "GO_acknowledged": true,
+  "reset_to_flash": true,
+  "physical_observations": [
+    {
+      "source": "使用者现场观察",
+      "action": "轻按 K3 后松手",
+      "observed": "D1、D2、D3 三盏灯亮，松开后保持",
+      "timestamp": "2026-11-23T14:56:18+08:00"
+    }
+  ]
+}

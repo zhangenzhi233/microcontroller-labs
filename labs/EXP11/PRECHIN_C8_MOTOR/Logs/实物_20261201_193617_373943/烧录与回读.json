@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-01T19:43:46+08:00",
+  "port": "COM10",
+  "device": "0x410",
+  "capacity_bytes": 65536,
+  "loader": "0x22",
+  "firmware": "PRECHIN_C8_TEMP_MOTOR.hex",
+  "hex_sha256": "98759141b128ee321fee64ee0e94ffb7dc1533f23baa17c6f778b6d5a2174c34",
+  "image_bytes": 6144,
+  "backup": "写入前全片备份.bin",
+  "backup_sha256": "961cd2c6668b2a558bf168afb57b0fd51d88a4f9d2da95746b5f544bc0cd72c0",
+  "pages_changed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "verified": true,
+  "readback_bytes": 65536,
+  "flash_sha256": "a5d06d8586734fcb2dad12737795dce13907d19ba9a9c7c33ea0572eaf1e7f8b",
+  "reset_to_application": true
+}

@@ -1,0 +1,123 @@
+{
+  "targets": [
+    {
+      "target": "SIM_R6_EXTI",
+      "bytes": 1920,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "EXTI0_IRQHandler": 22,
+        "EXTI1_IRQHandler": 23,
+        "EXTI15_10_IRQHandler": 56
+      },
+      "sha256": "ca1c6584e960c71909f5149232f05a69e6f152343f6675f48eb49ab4b9bd787b"
+    },
+    {
+      "target": "SIM_R6_BUZZER",
+      "bytes": 2816,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "EXTI0_IRQHandler": 22,
+        "EXTI1_IRQHandler": 23,
+        "EXTI15_10_IRQHandler": 56
+      },
+      "sha256": "09335426d93cca60557883e0457b7e42f54dc7078f5307543d59ce26879723ad"
+    },
+    {
+      "target": "SIM_R6_TIM2_500ms",
+      "bytes": 1648,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "TIM2_IRQHandler": 44
+      },
+      "sha256": "5309f77a277d46e9b803f9d7e341d6e1e4a0b784a2888e3fd60daace194d7a4e"
+    },
+    {
+      "target": "SIM_R6_TIM2_1s",
+      "bytes": 1648,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "TIM2_IRQHandler": 44
+      },
+      "sha256": "02795878b8b86a9743d95ebdbd2964c209c01944cc9d518c4510f1f49f796314"
+    },
+    {
+      "target": "SIM_R6_TIM3_250ms",
+      "bytes": 1640,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "TIM3_IRQHandler": 45
+      },
+      "sha256": "cfb950d953e6c51ae81e37e8034efe10eb7f30e0a4964d2f52194f7531d59424"
+    },
+    {
+      "target": "BOARD_C8_EXTI",
+      "bytes": 1920,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "EXTI0_IRQHandler": 22,
+        "EXTI1_IRQHandler": 23,
+        "EXTI15_10_IRQHandler": 56
+      },
+      "sha256": "6d4a44bcad2463270ab89b34f458383e3b79ddf2ee5f7c6a1db4fcea569b70f1"
+    },
+    {
+      "target": "BOARD_C8_BUZZER",
+      "bytes": 2816,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "EXTI0_IRQHandler": 22,
+        "EXTI1_IRQHandler": 23,
+        "EXTI15_10_IRQHandler": 56
+      },
+      "sha256": "6590a5f657718ddb560820563b7c0fef17f1b5a5a7b0d0ab212b1d03302cf2f9"
+    },
+    {
+      "target": "BOARD_C8_TIM4_500ms",
+      "bytes": 1640,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "TIM4_IRQHandler": 46
+      },
+      "sha256": "282acb8f615bbf1582da8e1b4bd0f78134d5ca65a84af1099bbf26c553598575"
+    },
+    {
+      "target": "BOARD_C8_TIM4_1s",
+      "bytes": 1640,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "TIM4_IRQHandler": 46
+      },
+      "sha256": "13bd4d02e5a58ea854cac55768e770a8c75d68be6d0369d52209c2de1222e416"
+    },
+    {
+      "target": "BOARD_C8_TIM3_250ms",
+      "bytes": 1640,
+      "build": "0 errors, 0 warnings",
+      "hex_checksum": "passed",
+      "vectors": {
+        "SysTick_Handler": 15,
+        "TIM3_IRQHandler": 45
+      },
+      "sha256": "fef2133d9016b8debc26f966a0296bfc226dd2d9371e3bf5f060cbbd5833dc96"
+    }
+  ],
+  "physical_hardware_tested": false
+}

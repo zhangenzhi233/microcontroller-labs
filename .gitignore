@@ -1,0 +1,17 @@
+# Per-user IDE settings and generated intermediates
+~$*
+*.workspace
+*.uvguix.*
+*.uvgui.*
+*.uvoptx
+Project Backups/
+Listings/
+*.o
+*.obj
+*.d
+*.dep
+*.lnp
+*.m51
+*.lst
+*.zip
+

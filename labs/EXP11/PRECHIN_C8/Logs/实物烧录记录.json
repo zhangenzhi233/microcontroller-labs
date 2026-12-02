@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-11-26T23:07:00+08:00",
+  "port": "COM9",
+  "device": "0x410",
+  "app_bytes": 6040,
+  "flash_readback_bytes": 65536,
+  "changed_pages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hex_sha256": "e3634e1b7b23dddeecc523f67839881371c1732aede95b38e47b88702e9651a1",
+  "backup_file": "写入前全片备份_20261126_225929_600217.bin",
+  "backup_sha256": "d3ef53d93d75b141bbe4a842345d488ee80127b20a8523fb97b29f4578aa84b8",
+  "verified": true,
+  "reset_to_flash": true,
+  "serial_measurements": {
+    "valid_samples": 254,
+    "peak_high": {
+      "time": "2026-11-26T23:08:33.022+08:00",
+      "celsius": 29.5,
+      "low": 18,
+      "high": 28,
+      "selected": "L",
+      "state": "HIGH",
+      "D2": "OFF",
+      "log": "串口实测_20261126_230910_915236.txt"
+    },
+    "low_test": {
+      "time": "2026-11-26T23:11:03.086+08:00",
+      "celsius": 22.75,
+      "low": 25,
+      "high": 28,
+      "selected": "L",
+      "state": "LOW",
+      "D2": "ON",
+      "log": "串口实测_20261126_231129_491050.txt"
+    },
+    "after_final_reset": {
+      "time": "2026-11-26T23:12:46.515+08:00",
+      "celsius": 22.625,
+      "low": 18,
+      "high": 28,
+      "selected": "L",
+      "state": "OK",
+      "D2": "OFF",
+      "log": "串口实测_20261126_231246_521023.txt"
+    }
+  },
+  "user_observations": [
+    "手捏探头，右侧温度升高，超过设定的 24 ℃ 后听到间歇蜂鸣。",
+    "把下限调到 25 ℃，核心板 D2 亮起，蜂鸣器间歇响。"
+  ]
+}

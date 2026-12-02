@@ -1,0 +1,20 @@
+在解压后的EXP09根目录操作。
+
+完整重编译并同步全部HEX
+  powershell -File Tools/rebuild.ps1
+其他电脑可通过 -Keil 参数指定安装的ARM版UV4.exe。
+脚本同时更新HEX目录和Proteus的五份短文件名固件。
+
+Python验证依赖
+  python -m pip install -r Tools/requirements.txt
+  python Tools/verify_builds.py
+  python Tools/emulate_firmware.py
+verify_builds核对编译日志、HEX格式、RAM/Flash范围、AXF实际向量和工程路径。
+emulate_firmware使用Unicorn执行实际AXF指令，外设MMIO和中断到达由测试脚本模拟，不等同实物时序测试。
+
+原生C消抖测试（需要GCC或兼容C编译器）
+  gcc -std=c99 -Wall -Wextra -Werror -I Keil5/User Tools/test_key_filter.c Keil5/User/key_filter.c -o Tools/test_key_filter.exe
+  .\Tools\test_key_filter.exe
+
+源码位于Keil5/User；全部标准外设库、CMSIS头文件与启动文件随工程提供。
+保留Objects内AXF用于复核实际编译指令，Keil可以重新生成该目录。

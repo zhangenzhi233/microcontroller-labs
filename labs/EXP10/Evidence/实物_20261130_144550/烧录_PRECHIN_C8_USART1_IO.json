@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-30T15:03:06.067+08:00",
+  "target": "PRECHIN_C8_USART1_IO",
+  "port": "COM9",
+  "chip_id": "0x410",
+  "flash_kib": 64,
+  "same_board_as_exp11": true,
+  "application_bytes": 5168,
+  "changed_pages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hex_sha256": "5216614bc290f898d0020f4d1a70f5266732b4d0d954001766b28f76399757dd",
+  "backup": "写入前_PRECHIN_C8_USART1_IO.bin",
+  "backup_sha256": "e483d6d743f232cd291bfd91f6fcc60bc8970bc3469e831bc15830b7583ed97e",
+  "readback_bytes": 65536,
+  "readback_sha256": "961cd2c6668b2a558bf168afb57b0fd51d88a4f9d2da95746b5f544bc0cd72c0",
+  "full_readback_ok": true,
+  "reset_to_application": true
+}

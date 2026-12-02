@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-27T19:26:05.494+08:00",
+  "target": "PRECHIN_C8_IR",
+  "port": "COM9",
+  "device_id": "0x410",
+  "flash_kib": 64,
+  "bootloader_version": "0x22",
+  "hex": "HEX/PRECHIN_C8_IR.hex",
+  "hex_sha256": "eedf0d032e0ac1593a23039dcdf349204d57e4f86381e7e9cbc90c869f2c46c6",
+  "application_bytes": 3376,
+  "changed_pages": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "backup_file": "烧录前备份.bin",
+  "backup_sha256": "92e7c2b716efbe4d257a5344125b8e1d6d4163755f3fe342fd687d1ff17a5f6a",
+  "readback_bytes": 65536,
+  "readback_sha256": "96a83c0fc05b5c56a4bc2000dd9e21c13b72a4bed27765f49318cd9251e011a3",
+  "verified_entire_flash": true,
+  "reset_to_application": true
+}

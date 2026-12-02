@@ -1,0 +1,20 @@
+{
+  "experiment": 12,
+  "method": "Proteus 8 Professional 原生可运行工程；截图为现场界面，非实物测量。",
+  "projects": [
+    {
+      "project": "EXP12.pdsprj",
+      "firmware": "necir.hex",
+      "target": "SIM_R6_IR",
+      "firmware_sha256": "5df1ee540751fa5bf7b830363703900946c9e05b72613469633cbc16c79982b3"
+    }
+  ],
+  "observations": [
+    "Proteus 回放地址 00 的 45、46、47；分别观察 KEY 00 FF 45 BA、46 B9、47 B8，以及后续 REP。",
+    "D2、D3、蜂鸣器驱动以 OUT 的位0、1、2表示。同一按键的重复帧保持原掩码，无二次翻转。",
+    "回放的是解调后的数字包络；未测量光路、发射距离或实际声音。"
+  ],
+  "original_screenshots": [
+    "proteus_nec.png"
+  ]
+}

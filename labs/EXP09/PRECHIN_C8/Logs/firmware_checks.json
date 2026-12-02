@@ -1,0 +1,19 @@
+{
+  "target": "PRECHIN_C8_EXTI",
+  "feature": "外部中断选灯及按键短鸣",
+  "keil": "0 errors, 0 warnings",
+  "method": "Cortex-M3 AXF instructions with modeled EXTI, GPIO and timer registers",
+  "tests": [
+    "all 16 LED selections and release holds",
+    "19/20 ms debounce; 80 ms beep; re-press after release",
+    "startup silence, startup held, bounces and no falling-edge IRQ",
+    "all four accepted together produce four distinct beeps separated by 40 ms",
+    "2 kHz timer settings, GPIO, interrupt vectors, flash/HEX matches AXF",
+    "millisecond rollover"
+  ],
+  "pwm_hz": 2000,
+  "beep_ms": 80,
+  "minimum_gap_ms": 40,
+  "hex_data_bytes": 2304,
+  "sha256": "802f0ee7876cb56c375f7ace9e667b8f879768b374e626eeef0b679da3dea34a"
+}

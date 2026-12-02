@@ -1,0 +1,28 @@
+{
+  "experiment": 11,
+  "method": "Proteus 8.17。已于 2026-11-22 用当时编号为实验十的温度工程复测 27 ℃、28 ℃ 和 29 ℃；其他原始截图记录相同电路和相同 HEX 的低温及按键测试。",
+  "projects": [
+    {
+      "project": "EXP11.pdsprj",
+      "firmware": "temp1.hex",
+      "target": "SIM_R6_TEMP",
+      "firmware_sha256": "fe316b95d6be331cbb3908aadce95902fb7876f76a76e434cfbcdb0a1bbfde3e"
+    }
+  ],
+  "observations": [
+    "27.0000C → OK；28.0000C 边界 → OK；29.0000C → HIGH；17.0000C → LOW。",
+    "LCD1602 实际显示 T:17.0000C 和 L>18 H:28，与串口一致。",
+    "在 27 ℃ 切换到上限，按减将 28 调为 27（状态 OK），按加回到 28；原图中 H> 表示上限被选中。"
+  ],
+  "original_screenshots": [
+    "exp11_27C.jpg",
+    "exp11_28C.jpg",
+    "exp11_29C.jpg",
+    "exp11_schematic.jpg",
+    "proteus_high.png",
+    "proteus_keys.png",
+    "proteus_lcd.png",
+    "proteus_low.png",
+    "proteus_normal.png"
+  ]
+}

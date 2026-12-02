@@ -1,0 +1,21 @@
+{
+  "time": "2026-11-30T15:03:07.129+08:00",
+  "port": "COM9",
+  "baud": 9600,
+  "target": "PRECHIN_C8_USART1_IO",
+  "status_query": {
+    "time": "2026-11-30T15:03:07.057+08:00",
+    "sent_hex": "0c 53 54 41 54 55 53 0d 0a",
+    "received_hex": "0c 53 54 41 54 55 53 0d 0a",
+    "sent_ascii": "\fSTATUS\r\n",
+    "exact": true
+  },
+  "status_reply": "OLED=0x3C MOTOR=OFF",
+  "display_input": {
+    "time": "2026-11-30T15:03:07.122+08:00",
+    "sent_hex": "0c 55 41 52 54 31 30 20 4f 4b 0d 0a 48 65 6c 6c 6f 20 31 32 33",
+    "received_hex": "0c 55 41 52 54 31 30 20 4f 4b 0d 0a 48 65 6c 6c 6f 20 31 32 33",
+    "sent_ascii": "\fUART10 OK\r\nHello 123",
+    "exact": true
+  }
+}

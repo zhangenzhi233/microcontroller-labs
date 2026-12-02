@@ -1,0 +1,12 @@
+{
+  "project": "02_Key_Toggle.pdsprj",
+  "firmware": "input.hex",
+  "sha256": "f25f024c82f43843c4f5249eaa11a0173156919153440f78a3ce3f72d36ea3da",
+  "verification": "Proteus 8.17, three successive momentary button clicks in a single run",
+  "LED_after_start_and_each_release": [
+    "off",
+    "on",
+    "off",
+    "on"
+  ]
+}

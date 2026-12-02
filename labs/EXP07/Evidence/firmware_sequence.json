@@ -1,0 +1,37 @@
+{
+  "method": "Execute SIM_R6_Key.hex in Unicorn Cortex-M3 from main, model PB0 and SysTick.",
+  "time_unit": "synthetic microseconds",
+  "low_intervals": [
+    [
+      5000,
+      5500
+    ],
+    [
+      6100,
+      60000
+    ],
+    [
+      62000,
+      63400
+    ],
+    [
+      101000,
+      101300
+    ]
+  ],
+  "PA5_writes": [
+    [
+      0,
+      1
+    ],
+    [
+      5000,
+      0
+    ],
+    [
+      101000,
+      1
+    ]
+  ],
+  "result": "initial off, pressed on, held/released on, short second press off, released off"
+}

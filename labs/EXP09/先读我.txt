@@ -1,0 +1,82 @@
+﻿实验九　外部中断：按键设置亮灯数量
+
+一、完成范围
+课堂使用 Proteus/01_EXTI_LED.pdsprj。Keil 仿真目标为 SIM_R6_EXTI，实物目标为 BOARD_C8_EXTI。上电三灯全灭，每个键直接选定一个数量，松开后保持。
+教材拓展保留蜂鸣器和定时器练习，对应 02 至 05 号工程。
+
+二、入口
+报告：report.docx
+工程：Keil5/Exp09_Interrupt.uvprojx
+代码：Keil5/User/main.c、key_filter.c、key_filter.h
+实物接线：实物接线图.png、蜂鸣器接线图.png
+仿真：Proteus 内各编号工程；工程与同目录HEX一起保留。
+验收记录：Evidence。
+
+三、5种实验与10个Keil目标
+EXP09_MODE=1：SIM_R6_EXTI / BOARD_C8_EXTI
+  K1（PB0）亮 D1，共 1 盏。K2（PB1）亮 D1、D2，共 2 盏。
+  K3（PB10）亮 D1、D2、D3，共 3 盏。K4（PB11）全灭。每个键可从任意档直接选择。
+EXP09_MODE=2：SIM_R6_BUZZER / BOARD_C8_BUZZER
+  K1提高频率，K2降低频率，K3循环占空比，K4切换静音。
+  频率500/1000/2000/4000Hz，到边界不再变化；占空比10/25/50%；默认1000Hz、50%、静音。
+  PA8/TIM1_CH1输出PWM，D2亮表示未静音。4kHz/25%受整数CCR限制实际为24.8%，其余组合精确。
+EXP09_MODE=3：SIM_R6_TIM2_500ms / BOARD_C8_TIM4_500ms
+  D2每500ms翻转一次，一个完整亮灭周期1s。
+EXP09_MODE=4：SIM_R6_TIM2_1s / BOARD_C8_TIM4_1s
+  D2每1s翻转一次，一个完整亮灭周期2s。
+EXP09_MODE=5：SIM_R6_TIM3_250ms / BOARD_C8_TIM3_250ms
+  D2每250ms翻转一次，一个完整亮灭周期500ms。
+课堂模式的 D1、D2、D3 共同显示亮灯数量。02 至 05 拓展模式用 D1 每 200 ms 翻转显示主循环运行。
+
+四、芯片和库
+R6是低密度，32KB Flash、10KB RAM，STM32F10X_LD和ld启动文件。
+C8是中密度，64KB Flash、20KB RAM，STM32F10X_MD和md启动文件。
+R6硬件没有TIM4，所以两个仿真目标明确采用TIM2等效演示；实物版使用真正TIM4。
+不把TIM2仿真当作TIM4硬件验证。TIM3可在两种芯片上使用。
+系统使用内部HSI 8MHz，AHB/APB1/APB2不分频；标准外设库和CMSIS随工程提供。
+本机ARM编译器为ARM Compiler 6.24，Keil位于：
+%LOCALAPPDATA%\Keil_v5/UV4/UV4.exe
+C:/Keil_v5/UV4/UV4.exe 是C51安装，不要用它编译本工程。
+misc.c仅将旧版NVIC->IP字段适配为CMSIS6的NVIC->IPR，同一寄存器布局和优先级算法不变。
+
+五、实物接线
+三个LED分别：3.3V → 独立330Ω → LED阳极A，LED阴极K → PA5/PA6/PA7。
+四个独立常开按钮分别：PB0/PB1/PB10/PB11 → 按钮 → GND；内部上拉，按下为0。
+不使用教材PE2/PE3/PE4，C8封装没有这些引脚；本方案四键均下降沿触发。
+PA8通过1kΩ接NPN基极，基极10kΩ下拉，发射极接GND，集电极接3.3V无源蜂鸣器负端，蜂鸣器正端接3.3V。
+磁性蜂鸣器需反并联1N4148续流二极管（阴极接3.3V）。选额定3.3V、工作电流≤20mA器件。
+A6板载有源蜂鸣器不适合验证不同音调；应外接无源器件。不要把A6的5V直接送入本方案的GPIO。
+保持PA13/PA14调试引脚可用，所有外围与核心板共地。断电接线，按实际器件核对B/C/E。
+使用核心板自带USB/CH340及课程下载工具下载对应BOARD_C8 HEX。未连接实物板，本次没有实物烧录或声音测量记录。
+
+六、程序原理
+EXTI中断服务程序只检查并清除标志、记录事件；主循环按1ms SysTick计时验证稳定按下20ms。
+稳定释放20ms后才能再次触发，长按不连发；启动时按住不作为新按键。
+PB10/PB11共用EXTI15_10_IRQHandler，两条线分别检查。事件快照在短临界区内读取，防止丢失ISR写入。
+优先级组2为2位抢占+2位子优先级；SysTick设为最高0，三个EXTI通道为抢占1、子0/1/2。
+TIM更新中断也是抢占1，按模式独占，ISR不调用延时。TIM初始化产生UG后先清UIF再开中断。
+定时器T=(PSC+1)*(ARR+1)/fTIM。8MHz下PSC=7999，ARR=499/999/249分别对应500/1000/250ms。
+TIM1 PWM用PSC=7，计数时钟1MHz；频率=1MHz/(ARR+1)，占空比=CCR1/(ARR+1)。静音CCR1=0。
+占空比调节的是电驱动波形，不代表线性音量或已标定分贝。
+
+七、修改和复核
+Keil选择目标按F7编译，完整重编译用Rebuild。输出在Objects/目标名，发布HEX在HEX目录。
+重编译后应更新Proteus同目录对应固件，再停止并重启仿真。
+Evidence/build_verification.json：10个目标0错误0警告、HEX校验、内存范围、实际中断向量。
+Evidence/cpu_emulation.json：执行实际ARM AXF的指令级测试，GPIO/MMIO与中断到达由测试模型提供。
+这不是完整芯片的物理时序测量，也不代替实物实验。按键消抖另有原生C边界测试。
+Tools保留测试代码、重编译脚本、依赖说明，可复查。
+八、Proteus运行入口与操作
+01_EXTI_LED.pdsprj：K1、K2、K3、K4 分别选择 1、2、3、0 盏，加载 exti9.hex。
+02_EXTI_BUZZER.pdsprj：PA8 PWM测试，加载buzz9.hex。
+03_TIM2_500ms.pdsprj：500ms翻转，加载tim50.hex。
+04_TIM2_1s.pdsprj：1s翻转，加载tim1s.hex。
+05_TIM3_250ms.pdsprj：250ms翻转，加载tim25.hex。
+
+在Proteus内打开工程，点击左下角运行按钮。关闭弹出的示波器窗口可露出LED；运行中双击图上的示波器可重新打开。
+K1为最靠近PB0的独立按键；左下方三键从上到下为K2、K3、K4。
+点击按键旁红色小控件可切换按下/释放。重复测试同一按键时先释放，再按下。
+02默认静音，K4按下后D2亮并输出PWM。示波器A接PA8；建议水平0.5ms、A通道2V档观察，调整触发Auto查看静音后的状态。
+02只验证PA8电信号，实际发声需要外接图示无源蜂鸣器电路。
+所有工程中的D1/D2/D3及限流电阻统一使用模拟模型。原始截图和观察范围记录保留在Evidence/simulation_verified.json。
+复核命令见Tools/使用方法.txt。报告沿用第十二周、星期一、第 5、6 节的课次栏，成绩留空。

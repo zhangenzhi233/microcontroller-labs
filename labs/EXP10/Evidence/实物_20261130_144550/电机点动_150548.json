@@ -1,0 +1,54 @@
+{
+  "time": "2026-11-30T15:05:46.590+08:00",
+  "port": "COM9",
+  "baud": 9600,
+  "command": "MOTOR TEST",
+  "duration_requested_ms": 1500,
+  "before": {
+    "echo": {
+      "time": "2026-11-30T15:05:46.790+08:00",
+      "sent_hex": "53 54 41 54 55 53 0d 0a",
+      "received_hex": "53 54 41 54 55 53 0d 0a",
+      "sent_ascii": "STATUS\r\n",
+      "exact": true
+    },
+    "answer": "OLED=0x3C MOTOR=OFF"
+  },
+  "pulse": {
+    "time": "2026-11-30T15:05:46.848+08:00",
+    "sent_hex": "4d 4f 54 4f 52 20 54 45 53 54 0d 0a",
+    "received_hex": "4d 4f 54 4f 52 20 54 45 53 54 0d 0a",
+    "sent_ascii": "MOTOR TEST\r\n",
+    "exact": true
+  },
+  "during": {
+    "echo": {
+      "time": "2026-11-30T15:05:47.062+08:00",
+      "sent_hex": "53 54 41 54 55 53 0d 0a",
+      "received_hex": "53 54 41 54 55 53 0d 0a",
+      "sent_ascii": "STATUS\r\n",
+      "exact": true
+    },
+    "answer": "OLED=0x3C MOTOR=ON",
+    "ms_after_command": 281
+  },
+  "after": {
+    "echo": {
+      "time": "2026-11-30T15:05:48.552+08:00",
+      "sent_hex": "53 54 41 54 55 53 0d 0a",
+      "received_hex": "53 54 41 54 55 53 0d 0a",
+      "sent_ascii": "STATUS\r\n",
+      "exact": true
+    },
+    "answer": "OLED=0x3C MOTOR=OFF",
+    "ms_after_command": 1765
+  },
+  "stop": {
+    "time": "2026-11-30T15:05:48.607+08:00",
+    "sent_hex": "4d 4f 54 4f 52 20 4f 46 46 0d 0a",
+    "received_hex": "4d 4f 54 4f 52 20 4f 46 46 0d 0a",
+    "sent_ascii": "MOTOR OFF\r\n",
+    "exact": true
+  },
+  "passed": true
+}

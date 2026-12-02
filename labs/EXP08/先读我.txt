@@ -1,0 +1,103 @@
+﻿【新增实物扩展：普中精灵 C8 数码管 + 板载蜂鸣器】
+现用精灵板请打开 PRECHIN_C8/Exp08_Prechin_C8.uvprojx。
+选择 PRECHIN_C8_Countdown_Beep；直接下载 PRECHIN_C8/HEX/PRECHIN_C8_Countdown_Beep.hex。
+效果：9～0 倒计时，短鸣逐渐加快，到 0 长鸣约 2 秒后静音，按 RST 重来。
+PB0 通过板载 ULN2003 驱动无源蜂鸣器，无需新增仿真。
+详见 PRECHIN_C8/倒计时蜂鸣器说明.txt；实物工程压缩包为 EXP08_PRECHIN_C8_Keil5.zip。
+下方原有说明及主报告记录最初的 R6 仿真 / C8+A6 方案；精灵板操作以 PRECHIN_C8 内说明为准。
+
+实验八 基于 STM32 标准库的数码管实验
+
+本目录已从 EXP08 改名为 EXP08_7SEG，与 EXP07_LED 等目录保持同类命名。
+完成内容：基本实验 0～F 每秒循环显示；课后作业 9 秒倒计时，到 0 保持。
+复位或重新运行倒计时工程，可从 9 重新开始。
+
+一、先打开哪一个文件
+仿真：Proteus/01_Hex_Display.pdsprj 或 Proteus/02_Countdown.pdsprj。
+代码：Keil5/Exp08_7SEG.uvprojx，主程序在 Keil5/User/main.c。
+报告：report.docx。
+实物：先看“实物接线图.png”和下方接线表，再下载 BOARD_C8 固件。
+
+二、Keil 的四个目标
+SIM_R6_Hex        STM32F103R6，PC0～PC7，共阳，0～F 循环
+SIM_R6_Countdown  STM32F103R6，PC0～PC7，共阳，9～0 倒计时
+BOARD_C8_Hex      STM32F103C8，PB8～PB15，开漏，共阳，0～F 循环
+BOARD_C8_Countdown STM32F103C8，PB8～PB15，开漏，共阳，9～0 倒计时
+
+程序使用 ST 标准外设库，不使用 HAL；CMSIS、标准库和启动文件已随工程提供。
+本机用 ARM Compiler 6.24 重编译四个目标，均为 0 Error(s), 0 Warning(s)。
+设备包为 Keil.STM32F1xx_DFP 2.4.1。R6 采用 LD 启动，C8 采用 MD 启动。
+按 F7 编译，输出在 Keil5/Objects/目标名/目标名.hex。
+HEX 目录是当前源程序对应的四份固件，Logs 目录保留最终原始编译日志。
+本机 ARM 版 Keil 位于：%LOCALAPPDATA%\Keil_v5/UV4/UV4.exe。
+C:/Keil_v5/UV4/UV4.exe 是另一套 C51 安装，不能用它编译本 ARM 工程。
+
+三、Proteus 运行
+使用 Proteus 8.17 或兼容版本，打开工程后点击左下角三角形按钮。
+01 工程自动加载同目录 smg08.hex；02 工程加载 count.hex。
+工程文件和 HEX 必须一起保留，移动或解压时不要只复制 pdsprj。
+修改并编译后，复制 HEX/SIM_R6_Hex.hex 为 Proteus/smg08.hex，
+复制 HEX/SIM_R6_Countdown.hex 为 Proteus/count.hex，然后停止并重新运行仿真。
+仿真 MCU 为 STM32F103R6，使用内部 HSI 8 MHz；VDD/VDDA 为 3.3 V，VSS/VSSA 共地，
+VBAT 接 3.3 V，NRST 为高，BOOT0 与 PB2/BOOT1 为低。
+PC0、PC1、PC2、PC3、PC4、PC5、PC6 分别接 a、b、c、d、e、f、g。
+所用 7SEG-COM-ANODE 是七段数字仿真模型，无 DP 端子；PC7 保持高电平。
+模型用于验证段码逻辑，图中直接连接数字引脚，不模拟真实 LED 支路电流。
+实物必须使用逐段限流电阻，A6 静态模块已经装有 RP5、RP6（470Ω）。
+仿真截图与核验记录在 Evidence 目录；以 Proteus 仿真时间为准，电脑等待时间可能不同。
+
+四、A6 静态数码管实物接线
+教材第 15 章使用 PC0～PC7；课程 STM32F103C8 的 48 脚封装没有这些引脚，
+实物改为 PB8～PB15，对应课程 40 脚转接座 P0.0～P0.7。
+A6 的静态数码管是 DS1，经 J8 引出；不要接到动态数码管 J7/J10 或 74HC138 模块。
+断电后接线，确认原 51 芯片已取下，核心板方向正确。
+
+段   STM32  转接座标号  40脚插座脚号  A6静态 J8
+a    PB8    P0.0       39            8
+b    PB9    P0.1       38            7
+c    PB10   P0.2       37            6
+d    PB11   P0.3       36            5
+e    PB12   P0.4       35            4
+f    PB13   P0.5       34            3
+g    PB14   P0.6       33            2
+dp   PB15   P0.7       32            1
+GND  核心板 GND 与 A6 GND 相连。
+
+A6 的 DS1 公共阳极已连接板上 VCC，段线已经串接 470Ω，无需再接译码器。
+实物固件将 PB8～PB15 配置为开漏输出：写 0 下拉点亮，写 1 释放熄灭。
+这些引脚在 STM32F103C8 数据手册中为 FT（5 V 容忍）引脚，适配 A6 的 5 V 共阳模块。
+保持核心板正常 3.3 V 供电、两板共地；不要在核心板断电时单独给段线加 5 V。
+移除 P0 口连接其他模块的跳线，检查 PB8/PB9 是否被其他已安装外设占用。
+若用外接共阳数码管，可将 COM 接核心板 3.3 V，各段各串 1kΩ 后接 PB8～PB15；
+先查该数码管的引脚图，两个 COM 均按规格连接，不要把不同型号的管脚号直接照搬。
+0～F 中 b、d 使用小写形状，分别显示为 b、d；DP 始终关闭。
+
+五、实物下载
+USB 线接核心板自身 USB 口，确认 CH340 驱动及实际 COM 口。
+按课程下载教程，在 PZ-ISP 选择 STM32Fxxx Series、实际串口，打开相应 BOARD_C8 HEX。
+BOOT 跳线按核心板教程保持默认自动下载接法，下载完成后运行。
+串口占用时检查 A6 的 J39、J44 跳线，避免板上两组 USB 转 TTL 相互影响。
+若使用 ST-Link，SWDIO 接 PA13，SWCLK 接 PA14，并正确供电、共地。
+Flash 起始地址为 0x08000000；SIM_R6 固件不能当成 C8 实物版使用。
+
+六、程序原理和常见问题
+段码按 bit0～bit7 = a、b、c、d、e、f、g、dp 排列。
+segment_code 是高有效段码，共阳输出前按 8 位取反。
+例如 0 的段码是 3F，输出 C0；1 输出 F9；8 输出 80；F 输出 8E。
+BSRR 只更新段选的 8 个引脚，保留同端口其他引脚的状态。
+上电先写全灭值，再配置输出；系统时钟为内部 HSI 8 MHz。
+SysTick 使用处理器时钟，LOAD=7999999，一次轮询等待约 1 s，不开启中断。
+GPIO_Speed_2MHz 是输出速度档位，不是主频或显示频率。
+全亮/乱码：检查共阳型号、段线顺序及是否错接动态模块。
+总是不亮：检查公共阳极供电、共地、HEX 对应器件及 BOOT 配置。
+0-F 显示周期为约 16 s；9 秒倒计时在 t=0 显示 9，约 t=9 s 显示 0 并保持。
+内部 HSI 有频率误差，软件启动/显示也有少量开销，不把设定时长当作精密实测值。
+
+七、验证范围与资料
+四个目标已编译，HEX 校验和、启动向量、全部 16 项段码及仿真固件对应关系已检查。
+Proteus 实际运行记录见 Evidence/simulation_verified.json。
+没有连接实际硬件执行烧录或获取实物照片，实物部分给出接线和预期现象。
+报告保留实验七模板中的班级、学号、姓名；周次、节次和成绩空栏未代填。
+参考：课程《微控制器原理与应用实验报告》实验八；《普中STM32F1xx开发攻略》
+第 15 章（PDF 第 167～172 页，书内第 154～159 页）；课程 A6 原理图、核心板原理图和下载教程。
+STM32F103C8 官方数据手册：https://www.st.com/resource/en/datasheet/stm32f103c8.pdf

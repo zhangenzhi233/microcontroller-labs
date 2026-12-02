@@ -1,0 +1,25 @@
+{
+  "revision": "2026-11-22",
+  "report_pages": 15,
+  "source_code_matches": true,
+  "report_sha256": "e354d699ba28379dc25a032558a30fce9255b022795587eb5549b23f70b59d9c",
+  "all_project_firmware_references_match": true,
+  "classroom": {
+    "active_target": [
+      "SIM_R6_EXTI",
+      "BOARD_C8_EXTI"
+    ],
+    "keys_to_led_count": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "keil_targets_rebuilt": 10,
+    "direct_transitions_per_exti_target": 16,
+    "proteus": "Proteus 8.17; checked reset, four buttons and release. Raw JPGs in Evidence.",
+    "debounce": "Native C boundaries and compiled ARM press/release tests passed."
+  },
+  "visual_review": "Word rendered 15 pages. All pages inspected, including the four-key table and the simulation figure.",
+  "physical_hardware_tested": false
+}
